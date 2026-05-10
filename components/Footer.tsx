@@ -1,0 +1,22 @@
+export default function Footer() {
+  return (
+    <footer className="mt-24 border-t border-white/10 pt-10 text-sm text-accent">
+      <div className="grid gap-6 md:grid-cols-3">
+        <div>
+          <p className="text-base font-semibold text-white">DRAVON WEAR</p>
+          <p className="mt-4 max-w-sm leading-7">Luxury Streetwear For The New Generation. Premium oversized fits with modern minimal styling.</p>
+        </div>
+        <div>
+          <p className="text-base font-semibold text-white">Contact</p>
+          <p className="mt-4">WhatsApp: +91 75594 21641</p>
+          <p>Email: dravon.wear1@gmail.com</p>
+        </div>
+        <div>
+          <p className="text-base font-semibold text-white">Stay updated</p>
+          <p className="mt-4">Instagram: coming soon</p>
+          <p className="mt-2">© 2026 DRAVON WEAR. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,247 @@
+single page application
+prefer react for it
+i want 3-4 pages at max
+use form free for ccontact email
+use whatsapp redirection api for just redirecting to whatsapp and having a little predefined chat (like hey i want order)
+i want to use clodinary to host my images and then render to site
+use framer motion for animatuion purpose
+i want to host on vercel and i want to be it only forntend website no use of backend
+and when the clothes card will be shown i want to hard coded the data in direct code and use JSON like format for it it will show price and redirection link using cloudinary
+website info:
+website info:
+
+brand name:
+DRAVON WEAR
+
+brand tagline:
+Luxury Streetwear For The New Generation
+
+website style:
+dark luxury minimal
+
+target audience:
+college boys
+gen z boys
+streetwear audience
+old money fashion lovers
+premium casual fashion buyers
+
+pages needed:
+home
+shop
+about
+contact
+
+hero section text:
+Redefine Everyday Style
+Premium oversized and old money inspired fashion built for confidence, presence, and modern street culture.
+
+navbar items:
+home
+shop
+collections
+about
+contact
+
+categories:
+oversized tshirts
+polos
+streetwear
+old money collection
+shirts
+premium essentials
+
+product card details:
+product image
+product name
+original price
+discount price
+available sizes
+short description
+animated hover effect
+whatsapp order button
+
+whatsapp message format:
+Hi, I want to order from DRAVON WEAR.
+
+color theme:
+primary color: black
+secondary color: white
+accent color: dark gray
+
+fonts style:
+modern luxury bold typography
+
+animations:
+smooth page transitions
+fade in effects
+premium hover animations
+animated product cards
+framer motion scroll animations
+smooth scrolling
+
+footer details:
+instagram: coming soon
+whatsapp: +91 7559421641
+email: dravon.wear1@gmail.com
+copyright:
+© 2026 DRAVON WEAR. All Rights Reserved.
+extra features:
+fully mobile responsive
+sticky navbar
+category filtering
+smooth scrolling
+loading animation
+product hover effects
+featured collection section
+new arrivals section
+testimonial section
+faq section
+floating whatsapp button
+premium animated cards
+mobile optimized menu
+seo keywords:
+oversized tshirt india
+old money fashion india
+premium streetwear india
+gen z fashion india
+luxury oversized clothing
+college fashion india
+streetwear brand india
+reference websites:
+zara
+urban monkey
+h&m
+
+technical requirements:
+single page application
+use next.js
+frontend only
+no backend
+host on vercelD
+use cloudinary for image hosting
+use hardcoded JSON data for products
+use whatsapp redirect ordering system
+tailwind css styling
+framer motion animations
+production ready code
+seo optimized
+clean folder structure
+reusable components
+fast loading website 
+brand personality:
+confident
+premium
+minimal
+masculine
+modern
+
+usp (unique selling point):
+premium oversized fits with luxury old money aesthetics at affordable pricing
+
+pricing range:
+₹799 - ₹2999
+
+delivery locations:
+later 
+
+payment method:
+cash on delivery
+upi
+bank transfer
+
+offers section:
+buy 2 get 10% off
+free shipping above ₹1499
+
+size options:
+S
+M
+L
+XL
+XXL
+
+fabric details:
+240 gsm cotton
+premium breathable fabric
+oversized fit
+high quality stitching
+
+trust badges:
+secure payments
+premium quality
+fast delivery
+easy support
+
+homepage sections:
+hero banner
+featured collection
+new arrivals
+best sellers
+categories
+customer reviews
+faq
+newsletter section
+
+about brand section:
+DRAVON WEAR represents modern luxury streetwear inspired by oversized fashion and old money aesthetics. Built for the new generation that values confidence, simplicity, and premium styling.
+
+customer reviews examples:
+"Perfect oversized fitting and premium quality."
+"Luxury feel at a very affordable price."
+"Best streetwear brand for college outfits."
+
+faq examples:
+How many days for delivery?
+Can I exchange size?
+Do you offer COD?
+How to order through WhatsApp?
+
+performance requirements:
+lazy loading images
+optimized animations
+mobile-first design
+fast page speed
+seo friendly structure
+
+future scalability:
+easy product management
+expandable categories
+future backend integration support
+catalog setup instructions:
+
+Use temporary premium fashion placeholder products and demo images for now because the real catalogue will be added later.
+
+Important requirements:
+- keep product data modular and easy to replace
+- store all products inside a separate products.json file
+- create reusable product card components
+- make categories dynamically update from JSON data
+- allow easy future product addition without editing main code
+- use placeholder fashion images temporarily
+- keep image dimensions consistent
+- prepare structure for future Cloudinary image replacement
+
+temporary demo categories:
+oversized tshirts
+premium polos
+streetwear hoodies
+old money shirts
+
+temporary demo product setup:
+8-12 placeholder products
+premium fashion names
+demo pricing
+demo descriptions
+demo sizes
+
+future catalogue integration support:
+easy product upload support
+easy image replacement
+easy category addition
+easy pricing updates
+easy stock updates
+
+important:
+Do not hardcode products directly inside components.
+Use centralized JSON-based product management for scalability and future catalogue updates. 
