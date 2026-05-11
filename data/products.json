@@ -24,24 +24,24 @@
   {
     "id": 3,
     "name": "Ebony Street polo",
-    "category": "streetwear hoodies",
+    "category": "streetwear polos",
     "originalPrice": 2399,
     "discountPrice": 1799,
     "sizes": ["S", "M", "L", "XL", "XXL"],
-    "description": "Structured street hoodie with premium fleece and bold oversized proportion.",
+    "description": "Structured street polo with premium fleece and bold oversized proportion.",
     "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778425694/WhatsApp_Image_2026-05-10_at_7.53.26_PM_e5ass4.jpg",
-    "whatsappMessage": "Hi, I want to order Ebony Street Hoodie from DRAVON WEAR."
+    "whatsappMessage": "Hi, I want to order Ebony Street polo from DRAVON WEAR."
   },
   {
     "id": 4,
-    "name": "Heritage Downshowlder",
-    "category": "old money shirts",
+    "name": "Heritage oversized",
+    "category": "old money oversized",
     "originalPrice": 2499,
     "discountPrice": 1899,
     "sizes": ["S", "M", "L", "XL", "XXL"],
-    "description": "Clean old money shirt with premium tailoring and soft breathable cotton.",
+    "description": "Clean oversized with premium tailoring and soft breathable cotton.",
     "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778425689/WhatsApp_Image_2026-05-10_at_7.53.27_PM_kkfejh.jpg",
-    "whatsappMessage": "Hi, I want to order Heritage Dress Shirt from DRAVON WEAR."
+    "whatsappMessage": "Hi, I want to order Heritage oversized from DRAVON WEAR."
   },
   {
     "id": 5,
@@ -51,11 +51,11 @@
     "discountPrice": 2399,
     "sizes": ["S", "M", "L", "XL", "XXL"],
     "description": "Luxurious pullover with a premium cashmere blend for elevated comfort.",
-    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778425682/WhatsApp_Image_2026-05-10_at_7.53.26_PM_1_akgvbt.jpg ",
+    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778425682/WhatsApp_Image_2026-05-10_at_7.53.26_PM_1_akgvbt.jpg",
     "whatsappMessage": "Hi, I want to order Midnight Cashmere Pullover from DRAVON WEAR."
   },
   {
-    "id": 5,
+    "id": 6,
     "name": "Midnight Cashmere Pullover",
     "category": "premium essentials",
     "originalPrice": 2999,

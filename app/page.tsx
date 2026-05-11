@@ -12,19 +12,20 @@ import WhatsAppButton from '../components/WhatsAppButton';
 import AnimatedHeroBackground from '../components/AnimatedHeroBackground';
 import productsData from '../data/products.json';
 
-const categories = ['all', 'oversized tshirts', 'premium polos', 'streetwear hoodies', 'old money shirts'];
+const categories = ["all", 'oversized tshirts', 'premium polos', 'streetwear hoodies', 'old money shirts'];
 
 export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [state, handleSubmit] = useForm('mjglpjww');
   const products = useMemo(
     () =>
-      activeCategory === 'all'
-        ? productsData
-        : productsData.filter((product) => product.category === activeCategory),
-    [activeCategory]
-  );
-
+      activeCategory === "all"
+      ? productsData
+      : productsData.filter(
+          (product) => product.category === activeCategory
+        ),
+  [activeCategory]
+);
   return (
     <div className="min-h-screen bg-surface text-ink">
       <Navbar />
@@ -39,7 +40,7 @@ export default function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.75 }}
-              className="space-y-16"
+              className="space-y-16 pl-5 md:pl-8 lg:pl-12"
             >
               <p className="text-base uppercase tracking-[0.50em] text-accent">DRAVON WEAR</p>
               <h1 className="max-w-3xl text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
@@ -51,13 +52,13 @@ export default function HomePage() {
               </p>
               <div className="flex flex-wrap gap-6 pt-2">
                 <a
-                  href="#shop"
+                  href="/#shop"
                   className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white transition hover:border-white/30 hover:bg-white/10"
                 >
                   Shop the drop
                 </a>
                 <a
-                  href="#about"
+                  href="/#about"
                   className="inline-flex items-center justify-center rounded-full border border-transparent bg-white/10 px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-white/20"
                 >
                   About brand
@@ -119,43 +120,42 @@ export default function HomePage() {
 
         <section id="collections" className="mt-24 grid gap-10 lg:grid-cols-[0.9fr_0.85fr] lg:items-center">
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 1, x: 0 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.75 }}
             className="space-y-6 rounded-[28px] border border-white/10 bg-[#0f0f0f]/80 p-8 shadow-glow h-[680px]"
           >
-            <p className="text-sm uppercase tracking-[0.35em] text-accent">New arrivals</p>
+            <p className="text-sm uppercase tracking-[0.39em] text-accent">Dravon wear</p>
             <h3 className="text-3xl font-semibold text-white">New arrivals with timeless luxury details</h3>
             <p className="text-base leading-8 text-zinc-400">
-        DRAVON WEAR blends oversized silhouettes, premium fabrics and modern
-        minimalism into everyday luxury. Inspired by street culture and modern
-        fashion aesthetics, every piece is designed to deliver comfort,
-        confidence and timeless style.
-        <br />
-        Built for college culture, creators and trendsetters — our collections
-        focus on bold fits, clean detailing and elevated basics that stand out
-        without trying too hard.
-        <br />
-        From statement oversized tees to premium everyday essentials, DRAVON
-        WEAR represents a lifestyle driven by confidence, individuality and
-        modern street fashion.
-      </p>
+              DRAVON WEAR blends oversized silhouettes, premium fabrics and modern
+              minimalism into everyday luxury. Inspired by street culture and modern
+              fashion aesthetics, every piece is designed to deliver comfort,
+              confidence and timeless style.
+              <br />
+              Built for college culture, creators and trendsetters — our collections
+              focus on bold fits, clean detailing and elevated basics that stand out
+              without trying too hard.
+              <br />
+              From statement oversized tees to premium everyday essentials, DRAVON
+              WEAR represents a lifestyle driven by confidence, individuality and
+              modern street fashion.
+            </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-3xl border border-white/10 bg-white/5 p-5">
                 <p className="text-sm uppercase tracking-[0.3em] text-accent">Special offer</p>
-                <p className="mt-2 text-lg font-semibold">Buy 2 get 10% off</p>
+                <p className="mt-2 text-lg font-semibold">college students get 10% off</p>
               </div>
               <div className="rounded-3xl border border-white/10 bg-white/5 p-5">
                 <p className="text-sm uppercase tracking-[0.3em] text-accent">Shipping</p>
-                <p className="mt-2 text-lg font-semibold">Free shipping above ₹1499</p>
+                <p className="mt-2 text-lg font-semibold">Free shipping above ₹1000</p>
               </div>
             </div>
           </motion.div>
+
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 1, x: 0 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.75 }}
             className="grid gap-4"
           >

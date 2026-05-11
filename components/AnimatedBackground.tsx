@@ -2,6 +2,24 @@
 
 import { motion } from 'framer-motion';
 
+type Particle = {
+  left: string;
+  top: string;
+  xDrift: [number, number, number];
+  duration: number;
+  delay: number;
+};
+
+/** Fixed particle configs — avoids Math.random() so SSR and client markup match (no hydration errors). */
+const PARTICLES: Particle[] = [
+  { left: '12%', top: '18%', xDrift: [-6, 14, -6], duration: 17, delay: 0.2 },
+  { left: '78%', top: '24%', xDrift: [0, -18, 0], duration: 21, delay: 1.1 },
+  { left: '44%', top: '62%', xDrift: [-10, 8, -10], duration: 19, delay: 2.4 },
+  { left: '88%', top: '71%', xDrift: [0, 12, 0], duration: 23, delay: 0.8 },
+  { left: '22%', top: '84%', xDrift: [-12, 6, -12], duration: 20, delay: 3.2 },
+  { left: '56%', top: '38%', xDrift: [0, -10, 0], duration: 18, delay: 1.7 },
+];
+
 export default function AnimatedBackground() {
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden bg-black">
@@ -54,23 +72,10 @@ export default function AnimatedBackground() {
       />
 
       {/* Mesh grid with subtle glow */}
-      <svg
-        className="absolute inset-0 h-full w-full opacity-5"
-        xmlns="http://www.w3.org/2000/svg"
-      >
+      <svg className="absolute inset-0 h-full w-full opacity-5" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <pattern
-            id="grid"
-            width="50"
-            height="50"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M 50 0 L 0 0 0 50"
-              fill="none"
-              stroke="rgba(148, 163, 184, 0.3)"
-              strokeWidth="0.5"
-            />
+          <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(148, 163, 184, 0.3)" strokeWidth="0.5" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#grid)" />
@@ -106,24 +111,24 @@ export default function AnimatedBackground() {
       />
 
       {/* Subtle floating particles */}
-      {[...Array(6)].map((_, i) => (
+      {PARTICLES.map((p, i) => (
         <motion.div
           key={i}
           className="absolute h-1 w-1 rounded-full bg-white/20 blur-sm"
           style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
+            left: p.left,
+            top: p.top,
           }}
           animate={{
             y: [0, -100, 0],
-            x: [0, Math.random() * 50 - 25, 0],
+            x: p.xDrift,
             opacity: [0, 0.5, 0],
           }}
           transition={{
-            duration: 15 + Math.random() * 10,
+            duration: p.duration,
             repeat: Infinity,
             ease: 'easeInOut',
-            delay: Math.random() * 5,
+            delay: p.delay,
           }}
         />
       ))}
