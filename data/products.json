@@ -75,5 +75,16 @@
     "description": "Luxurious pullover with a premium cashmere blend for elevated comfort.",
     "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778425910/72c7084d-91b9-44f3-8c1f-fc56d364307f_a4vv01.jpg",
     "whatsappMessage": "Hi, I want to order Midnight Cashmere Pullover from DRAVON WEAR."
+  },
+  {
+    "id": 8,
+    "name": "Midnight Cashmere Pullover",
+    "category": "premium essentials",
+    "originalPrice": 2999,
+    "discountPrice": 2399,
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "description": "Luxurious pullover with a premium cashmere blend for elevated comfort.",
+    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778425910/72c7084d-91b9-44f3-8c1f-fc56d364307f_a4vv01.jpg",
+    "whatsappMessage": "Hi, I want to order Midnight Cashmere Pullover from DRAVON WEAR."
   }
 ]
