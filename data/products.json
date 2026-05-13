@@ -7,7 +7,7 @@
     "discountPrice": 999,
     "sizes": ["S", "M", "L", "XL", "XXL"],
     "description": "Luxury oversized tee with premium black cotton and premium drape.",
-    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSHWYay9N62233e_wO0kGE9MUCrKI-iTxlxmVXwMSaJwgzvuFRyfGun8a9RLM8cbtA9HQU4OaOqWd2D6xJUT_kiaXhpNH_IMnwA4Asjt13J",
+    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778690483/ChatGPT_Image_May_13_2026_10_01_08_PM_roiu5r.png",
     "whatsappMessage": "Hi, I want to order Noir Oversized Tee from DRAVON WEAR."
   },
   {
@@ -18,7 +18,7 @@
     "discountPrice": 1299,
     "sizes": ["S", "M", "L", "XL", "XXL"],
     "description": "Premium minimal polo with an elevated finish and signature streetwear cut.",
-    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778425701/WhatsApp_Image_2026-05-10_at_7.53.25_PM_s1brpt.jpg",
+    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/q_auto/f_auto/v1778690480/ChatGPT_Image_May_13_2026_09_58_38_PM_jrvwsd.png",
     "whatsappMessage": "Hi, I want to order Monochrome Polo from DRAVON WEAR."
   },
   {
@@ -29,7 +29,7 @@
     "discountPrice": 1799,
     "sizes": ["S", "M", "L", "XL", "XXL"],
     "description": "Structured street polo with premium fleece and bold oversized proportion.",
-    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778425694/WhatsApp_Image_2026-05-10_at_7.53.26_PM_e5ass4.jpg",
+    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/q_auto/f_auto/v1778690475/ChatGPT_Image_May_13_2026_09_56_09_PM_m9bsr7.png",
     "whatsappMessage": "Hi, I want to order Ebony Street polo from DRAVON WEAR."
   },
   {
@@ -54,37 +54,6 @@
     "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778425682/WhatsApp_Image_2026-05-10_at_7.53.26_PM_1_akgvbt.jpg",
     "whatsappMessage": "Hi, I want to order Midnight Cashmere Pullover from DRAVON WEAR."
   },
-  {
-    "id": 6,
-    "name": "Midnight Cashmere Pullover",
-    "category": "premium essentials",
-    "originalPrice": 2999,
-    "discountPrice": 2399,
-    "sizes": ["S", "M", "L", "XL", "XXL"],
-    "description": "Luxurious pullover with a premium cashmere blend for elevated comfort.",
-    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778425910/72c7084d-91b9-44f3-8c1f-fc56d364307f_a4vv01.jpg",
-    "whatsappMessage": "Hi, I want to order Midnight Cashmere Pullover from DRAVON WEAR."
-  },
-  {
-    "id": 7,
-    "name": "Midnight Cashmere Pullover",
-    "category": "premium essentials",
-    "originalPrice": 2999,
-    "discountPrice": 2399,
-    "sizes": ["S", "M", "L", "XL", "XXL"],
-    "description": "Luxurious pullover with a premium cashmere blend for elevated comfort.",
-    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778425910/72c7084d-91b9-44f3-8c1f-fc56d364307f_a4vv01.jpg",
-    "whatsappMessage": "Hi, I want to order Midnight Cashmere Pullover from DRAVON WEAR."
-  },
-  {
-    "id": 8,
-    "name": "Midnight Cashmere Pullover",
-    "category": "premium essentials",
-    "originalPrice": 2999,
-    "discountPrice": 2399,
-    "sizes": ["S", "M", "L", "XL", "XXL"],
-    "description": "Luxurious pullover with a premium cashmere blend for elevated comfort.",
-    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778425910/72c7084d-91b9-44f3-8c1f-fc56d364307f_a4vv01.jpg",
-    "whatsappMessage": "Hi, I want to order Midnight Cashmere Pullover from DRAVON WEAR."
-  }
+ 
+  
 ]
