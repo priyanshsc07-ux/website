@@ -1,46 +1,46 @@
 [
   {
     "id": 1,
-    "name": "Noir Oversized Tee",
+    "name": "Varsity Graphic Oversized Tee",
     "category": "oversized tshirts",
-    "originalPrice": 1699,
-    "discountPrice": 999,
-    "sizes": ["S", "M", "L", "XL", "XXL"],
-    "description": "Luxury oversized tee with premium black cotton and premium drape.",
+    "originalPrice": 499,
+    "discountPrice": 349,
+    "sizes": ["S", "M", "L", "XL"],
+    "description": "Bold aesthetics and a loose-cut design made for those who want to lead the campus trend.",
     "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777494/fixed_image_2_1_t3vvzn.png",
-    "whatsappMessage": "Hi, I want to order Noir Oversized Tee from DRAVON WEAR."
+    "whatsappMessage": "Hi, I want to order Varsity Graphic Oversized Tee from DRAVON WEAR."
   },
   {
     "id": 2,
-    "name": "Monochrome Polo",
+    "name": "Retro Street Polo",
     "category": "premium polos",
-    "originalPrice": 1899,
-    "discountPrice": 1299,
-    "sizes": ["S", "M", "L", "XL", "XXL"],
-    "description": "Premium minimal polo with an elevated finish and signature streetwear cut.",
+    "originalPrice": 429,
+    "discountPrice": 289,
+    "sizes": ["S", "M", "L", "XL"],
+    "description": "Vintage-inspired collar details meet a modern baggy style for the ultimate retro-cool vibe.",
     "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777499/fixed_image_1_djfnm7.png",
-    "whatsappMessage": "Hi, I want to order Monochrome Polo from DRAVON WEAR."
+    "whatsappMessage": "Hi, I want to order Retro Street Polo from DRAVON WEAR."
   },
   {
     "id": 3,
-    "name": "Ebony Street polo",
-    "category": "streetwear polos",
-    "originalPrice": 2399,
-    "discountPrice": 1799,
-    "sizes": ["S", "M", "L", "XL", "XXL"],
-    "description": "Structured street polo with premium fleece and bold oversized proportion.",
+    "name": "Essential Boxy Tee",
+    "category": "premium polos",
+    "originalPrice": 429,
+    "discountPrice": 249,
+    "sizes": ["S", "M", "L", "XL"],
+    "description": "A minimalist's dream—heavyweight cotton with a relaxed drop-shoulder for the perfect street silhouette.",
     "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777494/fixed_image_3_plgjir.png",
-    "whatsappMessage": "Hi, I want to order Ebony Street polo from DRAVON WEAR."
+    "whatsappMessage": "Hi, I want to order Essential Boxy Tee from DRAVON WEAR."
   },
   {
     "id": 4,
-    "name": "Heritage oversized",
-    "category": "old money oversized",
-    "originalPrice": 2499,
-    "discountPrice": 1899,
-    "sizes": ["S", "M", "L", "XL", "XXL"],
-    "description": "Clean oversized with premium tailoring and soft breathable cotton.",
+    "name": "Dual-Tone Baggy Polo",
+    "category": "premium polos",
+    "originalPrice": 449,
+    "discountPrice": 299,
+    "sizes": ["S", "M", "L", "XL"],
+    "description": "Classic polo collar combined with a modern oversized fit for a clean, premium look.",
     "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777506/ChatGPT_Image_May_14_2026_10_19_23_PM_p70lrt.png",
-    "whatsappMessage": "Hi, I want to order Heritage oversized from DRAVON WEAR."
+    "whatsappMessage": "Hi, I want to order Dual-Tone Baggy Polo from DRAVON WEAR."
   }
 ]
