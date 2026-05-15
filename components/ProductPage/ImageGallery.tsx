@@ -75,12 +75,12 @@ export default function ImageGallery({ product }: ImageGalleryProps) {
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="relative aspect-square w-full overflow-hidden rounded-[28px] border border-white/10 bg-[#0a0a0a] shadow-[0_24px_80px_rgba(0,0,0,0.55)]"
+        className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] border border-white/10 bg-[#0a0a0a] shadow-[0_24px_80px_rgba(0,0,0,0.55)]"
       >
         <img
           src={current}
           alt={product.name}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain"
           onError={(e) => {
             e.currentTarget.src = FALLBACK;
           }}
@@ -103,14 +103,14 @@ export default function ImageGallery({ product }: ImageGalleryProps) {
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setSelectedImage(index)}
-                className={`relative aspect-square overflow-hidden rounded-2xl border-2 transition ${
+                className={`relative aspect-[4/5] overflow-hidden rounded-2xl border-2 transition ${
                   safeIndex === index ? 'border-white shadow-[0_0_0_1px_rgba(255,255,255,0.2)]' : 'border-white/15 hover:border-white/35'
                 }`}
               >
                 <img
                   src={image}
                   alt={`${product.name} — view ${index + 1}`}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain bg-[#f8f8f8]"
                   onError={(e) => {
                     e.currentTarget.src = FALLBACK;
                   }}
