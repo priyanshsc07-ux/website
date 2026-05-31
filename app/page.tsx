@@ -32,25 +32,25 @@ export default function HomePage() {
       <WhatsAppButton />
 
       <main className="mx-auto max-w-7xl px-6 py-6 lg:px-10">
-        <section id="home" className="relative pt-24 lg:pt-28">
+        <section id="home" className="relative min-h-screen pt-24 lg:pt-28 flex items-center justify-center">
           <AnimatedHeroBackground />
-          <div className="relative z-10 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="relative z-10 flex flex-col items-center text-center">
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.75 }}
-              className="space-y-16 pl-5 md:pl-8 lg:pl-12"
+              className="space-y-10 max-w-4xl"
             >
               <p className="text-base uppercase tracking-[0.50em] text-accent">DRAVON WEAR</p>
-              <h1 className="max-w-3xl text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
+              <h1 className="max-w-3xl mx-auto text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
                 Redefine Everyday Style
               </h1>
-              <p className="max-w-2xl text-base leading-10 text-accent sm:text-lg">
+              <p className="max-w-2xl mx-auto text-base leading-10 text-accent sm:text-lg">
                 Premium oversized and old money inspired fashion built for confidence, presence, and modern street
                 culture.
               </p>
-              <div className="flex flex-wrap gap-6 pt-2">
+              <div className="flex flex-wrap gap-6 justify-center pt-2">
                 <a
                   href="/#shop"
                   className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white transition hover:border-white/30 hover:bg-white/10"
@@ -64,20 +64,6 @@ export default function HomePage() {
                   About brand
                 </a>
               </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
-              className="relative overflow-hidden rounded-[32px] border border-white/10 bg-[#0f0f0f]/80 p-4 shadow-glow"
-            >
-              <img
-                src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778344900/da0409fc-6afb-4fa6-a810-9d8380c2462a_tsedbr.jpg"
-                alt="Premium streetwear hero"
-                className="h-[520px] w-full rounded-[28px] object-cover"
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/95 via-black/20 to-transparent" />
             </motion.div>
           </div>
         </section>

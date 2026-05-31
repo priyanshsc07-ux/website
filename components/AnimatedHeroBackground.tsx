@@ -3,197 +3,79 @@
 import { motion } from 'framer-motion';
 
 export default function AnimatedHeroBackground() {
-  // Fashion/streetwear themed placeholder images
-  const heroImages = [
-    'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&h=600&fit=crop&crop=faces',
-    'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&h=600&fit=crop',
-    'https://images.unsplash.com/photo-1556821552-5f3ee9b4d4f8?w=800&h=600&fit=crop',
-    'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800&h=600&fit=crop',
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const imageVariants = {
-    hidden: { scale: 1.1, opacity: 0 },
-    visible: (i: number) => ({
-      scale: 1,
-      opacity: 0.4,
-      transition: {
-        duration: 0.8,
-        delay: i * 0.15,
-      },
-    }),
-  };
+  const videoUrl = 'https://videotourl.com/videos/1779985441973-bc7fde6d-58fb-42ae-9b61-94cf23d8c3ba.mp4';
 
   return (
     <div className="absolute inset-0 overflow-hidden bg-black">
-      {/* Base dark gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black via-slate-950/50 to-black" />
+      {/* Video Background */}
+      <div className="absolute inset-0">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{
+            filter: 'brightness(0.4) saturate(0.9)',
+          }}
+        >
+          <source src={videoUrl} type="video/mp4" />
+        </video>
+      </div>
 
-      {/* Animated background images container */}
+      {/* Animated fade-in overlay for smooth entrance */}
       <motion.div
         className="absolute inset-0"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.5, ease: 'easeOut' }}
       >
-        {/* Top-left floating image card */}
-        <motion.div
-          className="absolute -top-32 -left-32 h-96 w-96 rounded-3xl overflow-hidden"
-          custom={0}
-          variants={imageVariants}
-          animate={{
-            y: [0, -30, 0],
-            x: [0, 20, 0],
-            scale: [1, 1.05, 1],
-            rotate: [0, 2, 0],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        >
-          <img
-            src={heroImages[0]}
-            alt="Fashion"
-            className="h-full w-full object-cover blur-sm"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-black/40 to-transparent" />
-        </motion.div>
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/60" />
 
-        {/* Top-right floating image card */}
-        <motion.div
-          className="absolute -top-16 -right-48 h-80 w-80 rounded-3xl overflow-hidden"
-          custom={1}
-          variants={imageVariants}
-          animate={{
-            y: [0, 40, 0],
-            x: [0, -30, 0],
-            scale: [1, 1.08, 1],
-            rotate: [0, -1, 0],
+        {/* Radial vignette for cinematic depth */}
+        <div 
+          className="absolute inset-0"
+          style={{
+            background: 'radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.3) 70%, rgba(0,0,0,0.7) 100%)',
           }}
-          transition={{
-            duration: 14,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: 1,
-          }}
-        >
-          <img
-            src={heroImages[1]}
-            alt="Streetwear"
-            className="h-full w-full object-cover blur-md"
-          />
-          <div className="absolute inset-0 bg-gradient-to-bl from-black/50 to-transparent" />
-        </motion.div>
-
-        {/* Bottom-left floating image card */}
-        <motion.div
-          className="absolute -bottom-40 -left-48 h-96 w-96 rounded-3xl overflow-hidden"
-          custom={2}
-          variants={imageVariants}
-          animate={{
-            y: [0, 50, 0],
-            x: [0, 25, 0],
-            scale: [1, 1.06, 1],
-            rotate: [0, -2, 0],
-          }}
-          transition={{
-            duration: 16,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: 2,
-          }}
-        >
-          <img
-            src={heroImages[2]}
-            alt="Luxury"
-            className="h-full w-full object-cover blur-lg"
-          />
-          <div className="absolute inset-0 bg-gradient-to-tr from-black/50 via-transparent to-black/30" />
-        </motion.div>
-
-        {/* Bottom-right floating image card */}
-        <motion.div
-          className="absolute -bottom-32 -right-32 h-80 w-80 rounded-3xl overflow-hidden"
-          custom={3}
-          variants={imageVariants}
-          animate={{
-            y: [0, -40, 0],
-            x: [0, -25, 0],
-            scale: [1, 1.07, 1],
-            rotate: [0, 1, 0],
-          }}
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: 0.5,
-          }}
-        >
-          <img
-            src={heroImages[3]}
-            alt="Premium"
-            className="h-full w-full object-cover blur-sm"
-          />
-          <div className="absolute inset-0 bg-gradient-to-tl from-black/40 to-transparent" />
-        </motion.div>
+        />
       </motion.div>
 
-      {/* Cinematic light streaks */}
+      {/* Subtle animated light effects for luxury feel */}
       <motion.div
         className="absolute top-0 left-1/4 h-96 w-1/3 bg-gradient-to-b from-white/5 via-transparent to-transparent blur-3xl"
         animate={{
-          opacity: [0.2, 0.5, 0.2],
-          y: [0, -100, 0],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-      />
-
-      <motion.div
-        className="absolute top-1/3 right-0 h-80 w-1/2 bg-gradient-to-l from-white/3 via-transparent to-transparent blur-3xl"
-        animate={{
-          opacity: [0.1, 0.4, 0.1],
-          x: [0, 50, 0],
+          opacity: [0.15, 0.4, 0.15],
+          y: [0, -80, 0],
         }}
         transition={{
           duration: 12,
           repeat: Infinity,
           ease: 'easeInOut',
-          delay: 1,
         }}
       />
 
-      {/* Premium gradient vignette overlay */}
-      <div className="absolute inset-0 bg-radial-gradient from-transparent via-black/40 to-black" />
-
-      {/* Dark overlay for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-black/60" />
-
-      {/* Subtle animated glow effect */}
       <motion.div
-        className="absolute inset-0 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent"
+        className="absolute bottom-0 right-1/4 h-80 w-1/2 bg-gradient-to-t from-white/3 via-transparent to-transparent blur-3xl"
         animate={{
-          opacity: [0.3, 0.6, 0.3],
+          opacity: [0.1, 0.3, 0.1],
+          y: [0, 60, 0],
         }}
         transition={{
-          duration: 8,
+          duration: 14,
           repeat: Infinity,
           ease: 'easeInOut',
+          delay: 2,
+        }}
+      />
+
+      {/* Subtle grain texture overlay for premium feel */}
+      <div 
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
         }}
       />
     </div>
