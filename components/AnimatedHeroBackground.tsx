@@ -80,4 +80,4 @@ export default function AnimatedHeroBackground() {
       />
     </div>
   );
-}
+}npm run dev 

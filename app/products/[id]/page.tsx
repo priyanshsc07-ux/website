@@ -58,8 +58,26 @@ export default function ProductPage({ params }: { params: { id: string } }) {
   const discount = Math.round(((product.originalPrice - product.discountPrice) / product.originalPrice) * 100);
 
   const handleOrder = () => {
+    const productUrl = window.location.href;
     const message = encodeURIComponent(
-      `${product.whatsappMessage} Size: ${selectedSize}. Quantity: ${quantity}.`
+      `Hello, I would like to order this product.
+
+Product: ${product.name}
+Price: ₹${product.discountPrice}
+
+Description:
+${product.description}
+
+Product Image:
+${product.image}
+
+Product Link:
+${productUrl}
+
+Size: ${selectedSize}
+Quantity: ${quantity}
+
+Please provide availability and delivery details.`
     );
     const whatsappUrl = `https://api.whatsapp.com/send?phone=917559421641&text=${message}`;
     window.open(whatsappUrl, '_blank');
