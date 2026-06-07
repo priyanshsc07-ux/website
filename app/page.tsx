@@ -72,106 +72,84 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="collections" className="mt-24 grid gap-10 lg:grid-cols-[0.9fr_0.85fr] lg:items-center">
-          <motion.div
-            initial={{ opacity: 1, x: 0 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.75 }}
-            className="space-y-6 rounded-[28px] border border-white/10 bg-[#0f0f0f]/80 p-8 shadow-glow h-[680px]"
-          >
-            <p className="text-sm uppercase tracking-[0.39em] text-accent animate-dravon-wear">
-              Dravon wear
-            </p>
-            <h3 className="text-3xl font-semibold text-white">New arrivals with timeless luxury details</h3>
-            <p className="text-base leading-8 text-zinc-400">
-              DRAVON WEAR blends oversized silhouettes, premium fabrics and modern
-              minimalism into everyday luxury. Inspired by street culture and modern
-              fashion aesthetics, every piece is designed to deliver comfort,
-              confidence and timeless style.
-              <br />
-              Built for college culture, creators and trendsetters — our collections
-              focus on bold fits, clean detailing and elevated basics that stand out
-              without trying too hard.
-              <br />
-              From statement oversized tees to premium everyday essentials, DRAVON
-              WEAR represents a lifestyle driven by confidence, individuality and
-              modern street fashion.
-            </p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-5">
-                <p className="text-sm uppercase tracking-[0.3em] text-accent">Special offer</p>
-                <p className="mt-2 text-lg font-semibold">college students get 10% off</p>
-              </div>
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-5">
-                <p className="text-sm uppercase tracking-[0.3em] text-accent">Shipping</p>
-                <p className="mt-2 text-lg font-semibold">Free shipping above ₹1000</p>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 1, x: 0 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.75 }}
-            className="grid gap-4"
-          >
-            <img
-              src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778422418/ChatGPT_Image_May_10_2026_07_43_14_PM_j6wyaq.png"
-              alt="Premium fashion collection"
-              className="h-[420px] w-full rounded-[32px] object-cover"
-            />
-            <img
-              src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778422483/ChatGPT_Image_May_10_2026_07_44_25_PM_lyrw8o.png"
-              alt="Streetwear styling"
-              className="h-[260px] w-full rounded-[32px] object-cover"
-            />
-          </motion.div>
-        </section>
-
-        <section id="about" className="mt-24 space-y-10">
-          <div className="grid gap-8 lg:grid-cols-[0.9fr_0.75fr] lg:items-stretch">
+        <section id="collections" className="mt-24">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 1, x: 0 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.75 }}
-              className="space-y-4"
+              className="space-y-6 rounded-[28px] border border-white/10 bg-[#0f0f0f]/80 p-8 shadow-[0_20px_60px_rgba(0,0,0,0.18)]"
             >
-              <p className="text-sm uppercase tracking-[0.35em] text-accent">About DRAVON WEAR</p>
-              <h2 className="text-3xl font-semibold text-white sm:text-4xl">Modern luxury streetwear built for confidence.</h2>
-              <p className="max-w-2xl text-base leading-8 text-accent">
-                DRAVON WEAR represents modern luxury streetwear inspired by oversized fashion and old money
-                aesthetics. Designed for the generation that values confidence, simplicity, and premium styling.
+              <p className="text-sm uppercase tracking-[0.39em] text-accent animate-dravon-wear">
+                Dravon wear
               </p>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-                  <p className="text-sm uppercase tracking-[0.3em] text-accent">Fabric</p>
-                  <p className="mt-3 text-lg font-semibold">240 gsm premium cotton</p>
-                </div>
-                <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-                  <p className="text-sm uppercase tracking-[0.3em] text-accent">Fit</p>
-                  <p className="mt-3 text-lg font-semibold">Oversized with refined tailoring</p>
-                </div>
-              </div>
+              <h3 className="text-3xl font-semibold text-white">New arrivals with timeless luxury details</h3>
+              <p className="max-w-3xl text-base leading-8 text-zinc-400">
+                DRAVON WEAR blends oversized silhouettes, premium fabrics and modern minimalism into everyday luxury.
+                Inspired by street culture and modern fashion aesthetics, every piece is designed to deliver comfort,
+                confidence and timeless style.
+              </p>
+              <p className="max-w-3xl text-base leading-8 text-zinc-400">
+                Built for college culture, creators and trendsetters — our collections focus on bold fits, clean detailing and
+                elevated basics that stand out without trying too hard.
+              </p>
             </motion.div>
+
             <motion.div
-              initial={{ opacity: 0, x: 35 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 1, x: 0 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.75 }}
-              className="rounded-[32px] border border-white/10 bg-[#0f0f0f]/80 p-2 shadow-glow"
+              className="overflow-hidden rounded-[32px] border border-white/10 bg-[#0f0f0f]/80 shadow-[0_24px_50px_rgba(0,0,0,0.25)]"
             >
               <img
-                src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400310/WhatsApp_Image_2026-05-10_at_12.59.40_PM_zaphqz.jpg"
-                alt="DRAVON WEAR brand aesthetic"
-                className="h-full w-full rounded-[28px] object-cover"
+                src="https://res.cloudinary.com/de9gbymdf/image/upload/q_auto/f_auto/v1780840981/13ad78d4-8759-4110-b4ac-b15aaf6d29ed_bndu4y.jpg"
+                alt="Premium fashion collection"
+                className="w-full min-h-[420px] object-cover"
               />
             </motion.div>
           </div>
         </section>
 
-        <section id="contact" className="mt-24 rounded-[32px] border border-white/10 bg-[#0f0f0f]/80 p-8 shadow-glow">
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1fr] lg:items-center">
+        <section id="about" className="mt-20">
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.75 }}
+            className="space-y-6"
+          >
+            <p className="text-sm uppercase tracking-[0.35em] text-accent">About DRAVON WEAR</p>
+            <h2 className="text-3xl font-semibold text-white sm:text-4xl">Modern luxury streetwear built for confidence.</h2>
+            <p className="max-w-3xl text-base leading-8 text-accent">
+              DRAVON WEAR represents modern luxury streetwear inspired by oversized fashion and old money aesthetics.
+              Designed for the generation that values confidence, simplicity, and premium styling.
+            </p>
+          </motion.div>
+
+          <div className="mt-8 overflow-hidden rounded-[28px] border border-white/10 bg-[#0f0f0f]/80 shadow-[0_20px_50px_rgba(0,0,0,0.18)]">
+            <div className="grid divide-y divide-white/10 md:grid-cols-4 md:divide-y-0 md:divide-x">
+              <div className="p-6 text-center md:text-left">
+                <p className="text-sm uppercase tracking-[0.3em] text-accent">Special offer</p>
+                <p className="mt-4 text-lg font-semibold text-white">College students get 10% off</p>
+              </div>
+              <div className="p-6 text-center md:text-left">
+                <p className="text-sm uppercase tracking-[0.3em] text-accent">Shipping</p>
+                <p className="mt-4 text-lg font-semibold text-white">Free shipping above ₹1000</p>
+              </div>
+              <div className="p-6 text-center md:text-left">
+                <p className="text-sm uppercase tracking-[0.3em] text-accent">Fabric</p>
+                <p className="mt-4 text-lg font-semibold text-white">240 gsm premium cotton</p>
+              </div>
+              <div className="p-6 text-center md:text-left">
+                <p className="text-sm uppercase tracking-[0.3em] text-accent">Fit</p>
+                <p className="mt-4 text-lg font-semibold text-white">Oversized with refined tailoring</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="mt-24 rounded-[32px] border border-white/10 bg-[#0f0f0f]/80 p-8 shadow-[0_20px_50px_rgba(0,0,0,0.18)]">
+          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.1fr_0.95fr] lg:items-start">
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -185,6 +163,7 @@ export default function HomePage() {
                 Send a quick message to learn more about fit, availability, or custom styling. Contact is handled directly with a free form service.
               </p>
             </motion.div>
+
             {state.succeeded ? (
               <div className="rounded-[32px] border border-white/10 bg-white/5 p-10 text-center">
                 <p className="text-xl font-semibold text-white">Thanks for reaching out!</p>
@@ -237,6 +216,20 @@ export default function HomePage() {
                 </button>
               </motion.form>
             )}
+
+            <motion.div
+              initial={{ opacity: 0, x: 35 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.75, delay: 0.2 }}
+              className="overflow-hidden rounded-[32px] border border-white/10 bg-[#0f0f0f]/80 shadow-[0_24px_50px_rgba(0,0,0,0.25)]"
+            >
+              <img
+                src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400310/WhatsApp_Image_2026-05-10_at_12.59.40_PM_zaphqz.jpg"
+                alt="DRAVON WEAR brand aesthetic"
+                className="w-full min-h-[420px] object-cover"
+              />
+            </motion.div>
           </div>
         </section>
 
