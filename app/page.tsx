@@ -31,44 +31,12 @@ export default function HomePage() {
       <Navbar />
       <WhatsAppButton />
 
-      <main className="mx-auto max-w-7xl px-6 py-6 lg:px-10">
-        <section id="home" className="relative min-h-screen pt-24 lg:pt-28 flex items-center justify-center">
+      <main className="mx-auto max-w-7xl px-6 py-6 lg:px-10 pt-20">
+        <section id="home" className="relative w-full bg-black">
           <AnimatedHeroBackground />
-          <div className="relative z-10 flex flex-col items-center text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.75 }}
-              className="space-y-10 max-w-4xl"
-            >
-              <p className="text-base uppercase tracking-[0.50em] text-accent">DRAVON WEAR</p>
-              <h1 className="max-w-3xl mx-auto text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
-                Redefine Everyday Style
-              </h1>
-              <p className="max-w-2xl mx-auto text-base leading-10 text-accent sm:text-lg">
-                Premium oversized and old money inspired fashion built for confidence, presence, and modern street
-                culture.
-              </p>
-              <div className="flex flex-wrap gap-6 justify-center pt-2">
-                <a
-                  href="/#shop"
-                  className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white transition hover:border-white/30 hover:bg-white/10"
-                >
-                  Shop the drop
-                </a>
-                <a
-                  href="/#about"
-                  className="inline-flex items-center justify-center rounded-full border border-transparent bg-white/10 px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-white/20"
-                >
-                  About brand
-                </a>
-              </div>
-            </motion.div>
-          </div>
         </section>
 
-        <section id="shop" className="mt-24 space-y-10">
+        <section id="shop" className="mt-8 space-y-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <motion.div
               initial={{ opacity: 0, y: 25 }}
@@ -111,7 +79,9 @@ export default function HomePage() {
             transition={{ duration: 0.75 }}
             className="space-y-6 rounded-[28px] border border-white/10 bg-[#0f0f0f]/80 p-8 shadow-glow h-[680px]"
           >
-            <p className="text-sm uppercase tracking-[0.39em] text-accent">Dravon wear</p>
+            <p className="text-sm uppercase tracking-[0.39em] text-accent animate-dravon-wear">
+              Dravon wear
+            </p>
             <h3 className="text-3xl font-semibold text-white">New arrivals with timeless luxury details</h3>
             <p className="text-base leading-8 text-zinc-400">
               DRAVON WEAR blends oversized silhouettes, premium fabrics and modern

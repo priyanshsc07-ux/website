@@ -39,3 +39,29 @@ section {
   position: relative;
   scroll-margin-top: 80px;
 }
+
+.hero-bg {
+  width: 100%;
+  height: auto;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@keyframes dravonWearEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-dravon-wear {
+  opacity: 0;
+  animation: dravonWearEntrance 1.4s ease-out forwards;
+  animation-delay: 0.1s;
+  will-change: transform, opacity;
+}
