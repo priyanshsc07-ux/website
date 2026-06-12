@@ -13,7 +13,7 @@ type Product = {
   description: string;
   image: string;
   whatsappMessage: string;
-  galleryImages?: string[];
+  additionalImages?: string[];
 };
 
 interface RelatedProductsProps {

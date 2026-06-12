@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import AnimatedBackground from '@/components/AnimatedBackground';
+import SplashScreen from '@/components/SplashScreen';
 
 export const metadata: Metadata = {
   title: 'DRAVON WEAR | Luxury Streetwear',
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <AnimatedBackground />
         {children}
+        <SplashScreen />
       </body>
     </html>
   );

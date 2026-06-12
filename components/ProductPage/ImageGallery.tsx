@@ -14,7 +14,7 @@ type Product = {
   image: string;
   whatsappMessage: string;
   /** Optional static extras from catalog JSON (same shape as admin-managed URLs). */
-  galleryImages?: string[];
+  additionalImages?: string[];
 };
 
 interface ImageGalleryProps {
@@ -54,8 +54,8 @@ export default function ImageGallery({ product }: ImageGalleryProps) {
   }, [product.id]);
 
   const galleryImages = useMemo(
-    () => mergeGallery(product.image, product.galleryImages, apiExtras),
-    [product.image, product.galleryImages, apiExtras]
+    () => mergeGallery(product.image, product.additionalImages, apiExtras),
+    [product.image, product.additionalImages, apiExtras]
   );
 
   useEffect(() => {

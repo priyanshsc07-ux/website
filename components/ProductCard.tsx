@@ -11,7 +11,7 @@ type Product = {
   description: string;
   image: string;
   whatsappMessage: string;
-  galleryImages?: string[];
+  additionalImages?: string[];
 };
 
 export default function ProductCard({ product }: { product: Product }) {

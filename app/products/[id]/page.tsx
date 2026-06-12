@@ -24,7 +24,7 @@ type Product = {
   description: string;
   image: string;
   whatsappMessage: string;
-  galleryImages?: string[];
+  additionalImages?: string[];
 };
 
 export default function ProductPage({ params }: { params: { id: string } }) {
