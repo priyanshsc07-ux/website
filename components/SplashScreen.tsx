@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 
 const SESSION_KEY = 'dravonWearSplashShown';
 const SHOW_DURATION = 1600;
@@ -11,39 +11,36 @@ export default function SplashScreen() {
   const [isFading, setIsFading] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (typeof window === 'undefined') return;
-
-    console.log('[Splash] mounted');
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setReduceMotion(prefersReducedMotion);
 
     if (window.sessionStorage.getItem(SESSION_KEY)) {
-      console.log('[Splash] session storage found, skipping splash');
       return;
     }
 
-    console.log('[Splash] showing splash');
     window.sessionStorage.setItem(SESSION_KEY, '1');
     setShowSplash(true);
+  }, []);
+
+  useEffect(() => {
+    if (!showSplash) return;
 
     const fadeTimer = window.setTimeout(() => {
-      console.log('[Splash] fade started');
       setIsFading(true);
-    }, prefersReducedMotion ? 200 : SHOW_DURATION);
+    }, reduceMotion ? 200 : SHOW_DURATION);
 
     const removeTimer = window.setTimeout(() => {
-      console.log('[Splash] splash removed');
       setShowSplash(false);
-    }, prefersReducedMotion ? 300 : SHOW_DURATION + FADE_DURATION);
+    }, reduceMotion ? 300 : SHOW_DURATION + FADE_DURATION);
 
     return () => {
-      console.log('[Splash] cleanup');
       window.clearTimeout(fadeTimer);
       window.clearTimeout(removeTimer);
     };
-  }, []);
+  }, [showSplash, reduceMotion]);
 
   if (!showSplash) {
     return null;
@@ -63,21 +60,14 @@ export default function SplashScreen() {
           display: flex;
           align-items: center;
           justify-content: center;
-          opacity: 0;
-          visibility: hidden;
-          pointer-events: none;
-          transition: opacity ${FADE_DURATION}ms ease-out, visibility ${FADE_DURATION}ms ease-out;
-        }
-
-        .splash-overlay.visible {
           opacity: 1;
           visibility: visible;
           pointer-events: auto;
+          transition: opacity ${FADE_DURATION}ms ease-out;
         }
 
         .splash-overlay.fade-out {
           opacity: 0;
-          visibility: hidden;
           pointer-events: none;
         }
 
@@ -176,11 +166,6 @@ export default function SplashScreen() {
           .splash-text {
             animation: none !important;
             transition: none !important;
-          }
-
-          .splash-overlay {
-            opacity: 1;
-            visibility: visible;
           }
 
           .splash-text {
