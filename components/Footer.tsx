@@ -4,6 +4,8 @@ export default function Footer() {
       <div className="grid gap-6 md:grid-cols-3">
         <div>
           <p className="text-base font-semibold text-white">DRAVON WEAR</p>
+          <p className="mt-2 text-xs uppercase tracking-[0.28em] text-accent">Independent Fashion Label</p>
+          <p className="mt-2 leading-6">Founded by Priyansh Shyam Chandnani</p>
           <p className="mt-4 max-w-sm leading-7">Luxury Streetwear For The New Generation. Premium oversized fits with modern minimal styling.</p>
         </div>
         <div>

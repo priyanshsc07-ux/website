@@ -14,7 +14,7 @@ export default function WhatsAppButton() {
       rel="noreferrer"
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.96 }}
-      className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 rounded-full bg-green-600 px-5 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:bg-green-500 md:right-8"
+      className="fixed bottom-12 right-6 z-50 inline-flex items-center gap-2 rounded-full bg-green-600 px-5 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:bg-green-500 md:right-8"
     >
       <span className="flex items-center justify-center">
         <img
