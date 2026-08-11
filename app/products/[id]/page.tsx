@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Navbar from '../../../components/Navbar';
 import WhatsAppButton from '../../../components/WhatsAppButton';
 import Footer from '../../../components/Footer';
@@ -13,6 +14,7 @@ import ProductDetails from '../../../components/ProductPage/ProductDetails';
 import ReviewsSection from '../../../components/ProductPage/ReviewsSection';
 import RelatedProducts from '../../../components/ProductPage/RelatedProducts';
 import productsData from '../../../data/products.json';
+import { CHECKOUT_STORAGE_KEY, createTemporaryOrderId } from '@/lib/checkout';
 
 type Product = {
   id: number;
@@ -28,6 +30,7 @@ type Product = {
 };
 
 export default function ProductPage({ params }: { params: { id: string } }) {
+  const router = useRouter();
   const productId = parseInt(params.id);
   const product = productsData.find((p) => p.id === productId) as Product | undefined;
 
@@ -81,6 +84,20 @@ Please provide availability and delivery details.`
     );
     const whatsappUrl = `https://api.whatsapp.com/send?phone=917559421641&text=${message}`;
     window.open(whatsappUrl, '_blank');
+  };
+
+  const handleContinueToCheckout = () => {
+    const checkoutData = {
+      productId: product.id,
+      productName: product.name,
+      selectedSize,
+      quantity,
+      productPrice: product.discountPrice,
+      orderId: createTemporaryOrderId(),
+    };
+
+    window.sessionStorage.setItem(CHECKOUT_STORAGE_KEY, JSON.stringify(checkoutData));
+    router.push('/checkout');
   };
 
   // Get related products (same category, different product)
@@ -167,6 +184,14 @@ Please provide availability and delivery details.`
                 <path d="M3 1a1 1 0 011-1h2.153a1 1 0 01.986.823l.22 1.312h2.325l.22-1.312A1 1 0 0110.847 0h2.306a1 1 0 01.986.823l.22 1.312h2.325l.22-1.312a1 1 0 01.986-.823h2.153a1 1 0 011 1v2h1a1 1 0 011 1v2h1a1 1 0 110 2h-1v8a3 3 0 01-3 3H5a3 3 0 01-3-3V8H1a1 1 0 110-2h1V4a1 1 0 011-1h1V2z" />
               </svg>
               Order on WhatsApp
+            </button>
+
+            <button
+              type="button"
+              onClick={handleContinueToCheckout}
+              className="w-full rounded-full border border-white/30 bg-white/5 py-4 text-lg font-semibold uppercase tracking-[0.16em] text-white transition hover:border-white/60 hover:bg-white/10"
+            >
+              Continue to Checkout
             </button>
 
             {/* Availability */}
