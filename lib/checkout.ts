@@ -11,7 +11,7 @@ export type CustomerInformation = {
   district: string;
 };
 
-export type PaymentMethod = 'phonepe' | 'google-pay' | 'whatsapp-payment';
+export type PaymentMethod = 'phonepe' | 'google-pay' | 'whatsapp-payment' | 'other-upi-app';
 
 export type CheckoutData = {
   productId: number;
@@ -20,6 +20,8 @@ export type CheckoutData = {
   quantity: number;
   productPrice: number;
   orderId: string;
+  /** Stable client submission key used only for server-side idempotency. */
+  submissionReference?: string;
   customer?: CustomerInformation;
   paymentPrepared?: boolean;
   selectedPaymentMethod?: PaymentMethod;

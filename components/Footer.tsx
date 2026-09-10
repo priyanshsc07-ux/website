@@ -15,7 +15,14 @@ export default function Footer() {
         </div>
         <div>
           <p className="text-base font-semibold text-white">Stay updated</p>
-          <p className="mt-4">Instagram: coming soon</p>
+          <a
+            href="https://www.instagram.com/dravonwear/"
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 inline-flex items-center rounded-full border border-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:border-white/40 hover:bg-white/10"
+          >
+            Instagram @dravonwear
+          </a>
           <p className="mt-2">© 2026 DRAVON WEAR. All Rights Reserved.</p>
         </div>
       </div>
