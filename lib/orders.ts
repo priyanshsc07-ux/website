@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import productsData from '@/data/products.json';
-import { SHIPPING_FEE } from '@/lib/checkout';
+import { calculateCheckoutTotals } from '@/lib/checkout';
 import {
   findSupabaseOrderBySubmissionReference,
   insertSupabaseOrder,
@@ -120,8 +120,7 @@ export async function createOrder(input: CreateOrderInput) {
   }
 
   const unitAmount = product.discountPrice;
-  const subtotal = unitAmount * input.quantity;
-  const totalAmount = subtotal + (subtotal >= 1000 ? 0 : SHIPPING_FEE);
+  const { total: totalAmount } = calculateCheckoutTotals({ productPrice: unitAmount, quantity: input.quantity });
 
   return insertSupabaseOrder({
     public_order_id: createPublicOrderId(),

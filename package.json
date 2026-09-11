@@ -8,7 +8,9 @@
     "dev:default": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "pincodes:generate": "node scripts/generate-maharashtra-pincodes.mjs",
+    "pincodes:validate": "node scripts/validate-maharashtra-pincodes.mjs data/maharashtra-postal-locations.json"
   },
   "dependencies": {
     "@formspree/react": "^3.0.0",

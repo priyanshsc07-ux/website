@@ -15,6 +15,7 @@ import {
 } from '@/lib/checkout';
 import {
   findMaharashtraLocationsByPincode,
+  getCheckoutPostalAreas,
   MaharashtraPostalLocation,
   searchMaharashtraPostalLocations,
 } from '@/lib/maharashtra-postal';
@@ -40,6 +41,7 @@ export default function CheckoutPage() {
   const [pincodeStatus, setPincodeStatus] = useState<'idle' | 'single' | 'multiple' | 'not-found'>('idle');
   const [pincodeMessage, setPincodeMessage] = useState('');
   const [pincodeMatches, setPincodeMatches] = useState<MaharashtraPostalLocation[]>([]);
+  const [postalAreaOptions, setPostalAreaOptions] = useState<string[]>([]);
   const [locationQuery, setLocationQuery] = useState('');
   const [locationMenuOpen, setLocationMenuOpen] = useState(false);
   const [activeLocationIndex, setActiveLocationIndex] = useState(-1);
@@ -99,13 +101,11 @@ export default function CheckoutPage() {
     const pincode = event.target.value.replace(/\D/g, '').slice(0, 6);
     const updatedCustomer = { ...customer, pincode, postalArea: '', city: '', district: '', state: '' };
     const matches = /^\d{6}$/.test(pincode) ? findMaharashtraLocationsByPincode(pincode) : [];
-    if (matches.length) {
-      updatedCustomer.state = 'Maharashtra';
-    }
     saveCustomer(updatedCustomer);
     setLocationQuery('');
     setPincodeMatches(matches);
-    setLocationMenuOpen(matches.length > 1);
+    setPostalAreaOptions([]);
+    setLocationMenuOpen(false);
     setActiveLocationIndex(-1);
     setErrors((current) => ({ ...current, pincode: undefined, postalArea: undefined, city: undefined, district: undefined, state: undefined }));
     if (!/^\d{6}$/.test(pincode)) {
@@ -114,27 +114,26 @@ export default function CheckoutPage() {
     } else if (!matches.length) {
       setPincodeStatus('not-found');
       setPincodeMessage("We couldn't find this pincode. Please check your pincode.");
-    } else if (matches.length === 1) {
-      selectPostalLocation(matches[0]);
     } else {
-      setPincodeStatus('multiple');
-      setPincodeMessage(`${matches.length} postal locations found. Select the correct Post Office/area.`);
+      selectPostalLocation(matches[0]);
     }
   };
 
   const selectPostalLocation = (location: MaharashtraPostalLocation) => {
+    const checkoutPostalAreas = getCheckoutPostalAreas(location);
     saveCustomer({
       ...customerRef.current,
       pincode: location.pincode,
-      postalArea: location.postOfficeName,
-      city: location.postOfficeName,
+      postalArea: checkoutPostalAreas[0] ?? '',
+      city: location.city,
       district: location.district,
       state: 'Maharashtra',
     });
-    setLocationQuery(location.postOfficeName);
+    setLocationQuery(location.city);
     setPincodeMatches([]);
+    setPostalAreaOptions(checkoutPostalAreas);
     setPincodeStatus('single');
-    setPincodeMessage('Postal location selected.');
+    setPincodeMessage(checkoutPostalAreas.length > 1 ? `${checkoutPostalAreas.length} relevant postal areas found. Select one if needed.` : 'Postal location selected.');
     setErrors((current) => ({ ...current, pincode: undefined, postalArea: undefined, city: undefined, district: undefined, state: undefined }));
     setLocationMenuOpen(false);
     setActiveLocationIndex(-1);
@@ -148,10 +147,17 @@ export default function CheckoutPage() {
     setLocationMenuOpen(true);
     setActiveLocationIndex(-1);
     setPincodeMatches([]);
+    setPostalAreaOptions([]);
     setPincodeStatus('idle');
     setPincodeMessage('');
     saveCustomer({ ...customerRef.current, pincode: '', postalArea: '', city: '', district: '', state: '' });
     setErrors((current) => ({ ...current, pincode: undefined, postalArea: undefined, city: undefined, district: undefined, state: undefined }));
+  };
+
+  const selectPostalArea = (event: ChangeEvent<HTMLSelectElement>) => {
+    const postalArea = event.target.value;
+    saveCustomer({ ...customerRef.current, postalArea });
+    setErrors((current) => ({ ...current, postalArea: undefined }));
   };
 
   const handleLocationKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -263,9 +269,9 @@ export default function CheckoutPage() {
                 {pincodeMatches.length > 1 && (
                   <div role="listbox" aria-label="Postal locations for this pincode" className="absolute z-30 mt-2 max-h-64 w-full overflow-auto rounded-xl border border-white/15 bg-[#121212] p-1 shadow-glow">
                     {pincodeMatches.map((location) => (
-                      <button key={`${location.pincode}-${location.postOfficeName}-${location.division}`} type="button" role="option" onClick={() => selectPostalLocation(location)} className="block w-full rounded-lg px-3 py-2 text-left text-sm text-zinc-300 transition hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-                        <span className="block text-white">{location.postOfficeName}</span>
-                        <span className="text-xs text-zinc-500">{location.district} · {location.pincode} · {location.officeType} · {location.deliveryStatus}</span>
+                      <button key={location.pincode} type="button" role="option" onClick={() => selectPostalLocation(location)} className="block w-full rounded-lg px-3 py-2 text-left text-sm text-zinc-300 transition hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+                        <span className="block text-white">{location.city}</span>
+                        <span className="text-xs text-zinc-500">{location.district} · {location.pincode} · {location.postalArea.length} postal area{location.postalArea.length === 1 ? '' : 's'}</span>
                       </button>
                     ))}
                   </div>
@@ -294,7 +300,7 @@ export default function CheckoutPage() {
                   <div id="postal-location-options" role="listbox" className="absolute z-20 mt-2 max-h-64 w-full overflow-auto rounded-xl border border-white/15 bg-[#121212] p-1 shadow-glow">
                     {locationResults.length ? locationResults.map((location, index) => (
                       <button
-                        key={`${location.pincode}-${location.postOfficeName}-${location.division}`}
+                        key={location.pincode}
                         id={`postal-location-option-${index}`}
                         type="button"
                         role="option"
@@ -303,8 +309,8 @@ export default function CheckoutPage() {
                         onClick={() => selectPostalLocation(location)}
                         className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${activeLocationIndex === index ? 'bg-white/10 text-white' : 'text-zinc-300 hover:bg-white/5'}`}
                       >
-                        <span className="block text-white">{location.postOfficeName}</span>
-                        <span className="text-xs text-zinc-500">{location.district} · {location.pincode} · {location.officeType} · {location.deliveryStatus}</span>
+                        <span className="block text-white">{location.city}</span>
+                        <span className="text-xs text-zinc-500">{location.district} · {location.pincode} · {location.postalArea.length} postal area{location.postalArea.length === 1 ? '' : 's'}</span>
                       </button>
                     )) : <p className="px-3 py-2 text-sm text-zinc-500">No matching Maharashtra postal location found.</p>}
                   </div>
@@ -313,7 +319,13 @@ export default function CheckoutPage() {
               </div>
               <div>
                 <label htmlFor="postal-area" className="mb-2 block text-sm font-medium text-zinc-200">Postal Area / Post Office</label>
-                <input id="postal-area" value={customer.postalArea} readOnly aria-readonly="true" className="w-full cursor-not-allowed rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-zinc-300 outline-none" />
+                {postalAreaOptions.length > 1 ? (
+                  <select id="postal-area" value={customer.postalArea} onChange={selectPostalArea} className="w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-white/40">
+                    {postalAreaOptions.map((postalArea) => <option key={postalArea} value={postalArea}>{postalArea}</option>)}
+                  </select>
+                ) : (
+                  <input id="postal-area" value={customer.postalArea} readOnly aria-readonly="true" className="w-full cursor-not-allowed rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-zinc-300 outline-none" />
+                )}
                 {errors.city && <p className="mt-2 text-xs text-red-400">{errors.city}</p>}
               </div>
               <div>
@@ -352,8 +364,8 @@ export default function CheckoutPage() {
             </div>
             <dl className="space-y-4 py-6 text-sm">
               <div className="flex justify-between gap-4 text-accent"><dt>Subtotal</dt><dd className="text-white">{currency(subtotal)}</dd></div>
-              <div className="flex justify-between gap-4 text-accent"><dt>Shipping</dt><dd className="text-white">{subtotal >= 1000 ? '₹0' : `${currency(shipping)} (pending configuration)`}</dd></div>
-              {subtotal < 1000 && <p className="text-xs leading-5 text-zinc-500">Free shipping applies on orders of ₹1,000 or more. The fee below that threshold will be configured before launch.</p>}
+              <div className="flex justify-between gap-4 text-accent"><dt>Shipping</dt><dd className="text-white">{shipping === 0 ? 'FREE' : currency(shipping)}</dd></div>
+              <p className="text-xs leading-5 text-zinc-500">₹100 shipping applies below ₹1,000. Shipping is free on orders of ₹1,000 or more.</p>
               <div className="flex justify-between gap-4 border-t border-white/10 pt-5 text-base font-semibold"><dt className="text-white">Final total</dt><dd className="text-white">{currency(total)}</dd></div>
             </dl>
           </aside>

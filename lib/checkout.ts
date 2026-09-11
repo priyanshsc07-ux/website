@@ -27,8 +27,8 @@ export type CheckoutData = {
   selectedPaymentMethod?: PaymentMethod;
 };
 
-// TODO: Configure the shipping fee before production. Orders of ₹1,000 or more ship free.
-export const SHIPPING_FEE = 0;
+export const FREE_SHIPPING_THRESHOLD = 1000;
+export const SHIPPING_FEE = 100;
 
 export const emptyCustomerInformation: CustomerInformation = {
   fullName: '',
@@ -79,7 +79,7 @@ export function isValidCheckoutData(value: unknown): value is CheckoutData {
 
 export function calculateCheckoutTotals(checkout: Pick<CheckoutData, 'productPrice' | 'quantity'>) {
   const subtotal = checkout.productPrice * checkout.quantity;
-  const shipping = subtotal >= 1000 ? 0 : SHIPPING_FEE;
+  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
 
   return { subtotal, shipping, total: subtotal + shipping };
 }

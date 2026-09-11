@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { getOptimizedImageUrl } from '@/lib/cloudinary';
 
 type Product = {
   id: number;
@@ -47,9 +48,11 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
                 {/* Image */}
                 <div className="relative overflow-hidden h-64">
                   <img
-                    src={product.image}
+                    src={getOptimizedImageUrl(product.image, 700)}
                     alt={product.name}
                     className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                    loading="lazy"
+                    decoding="async"
                     onError={(e) => {
                       e.currentTarget.src = 'https://res.cloudinary.com/de9gbymdf/image/upload/v1778400310/WhatsApp_Image_2026-05-10_at_12.59.40_PM_zaphqz.jpg';
                     }}

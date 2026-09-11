@@ -116,12 +116,12 @@ export default function PaymentPage() {
               <div className="rounded-2xl bg-white p-4">
                 <img src={qrCodeUrl} alt="UPI payment QR code" width={220} height={220} className="mx-auto h-[220px] w-[220px]" />
               </div>
-              <p className="mt-4 text-center text-sm text-accent">Desktop par QR scan karein, mobile par UPI app se pay karein.</p>
+              <p className="mt-4 text-center text-sm text-accent">Scan the QR code on desktop, or pay through your UPI app on mobile.</p>
               <a href={upiUrl} className="mt-5 flex w-full items-center justify-center rounded-full bg-white px-6 py-4 text-sm font-semibold uppercase tracking-[0.14em] text-black transition hover:bg-white/90">Pay via UPI App</a>
 
               <div className="my-7 border-t border-white/10" />
               <label htmlFor="utr-number" className="block text-sm font-semibold text-white">Enter 12-Digit UTR / Transaction ID</label>
-              <p className="mt-1 text-xs leading-5 text-zinc-500">Payment ke baad apna 12-digit UTR number enter karein.</p>
+              <p className="mt-1 text-xs leading-5 text-zinc-500">After payment, enter your 12-digit UTR number.</p>
               <input
                 id="utr-number"
                 type="text"
@@ -135,7 +135,7 @@ export default function PaymentPage() {
               />
               {error && <p className="mt-3 text-sm text-red-400" role="alert">{error}</p>}
               <button type="button" onClick={handleSendUtrOnWhatsApp} disabled={!isValidUtr} className="mt-5 w-full rounded-full bg-emerald-500 px-6 py-4 text-sm font-semibold uppercase tracking-[0.1em] text-black transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50">I Have Paid & Send UTR on WhatsApp</button>
-              <p className="mt-4 text-center text-xs leading-5 text-zinc-500">Aapka UTR WhatsApp par bheja jayega. Payment verification manually ki jayegi.</p>
+              <p className="mt-4 text-center text-xs leading-5 text-zinc-500">Your UTR will be sent on WhatsApp. Payment verification is completed manually.</p>
             </div>
           </section>
         </div>

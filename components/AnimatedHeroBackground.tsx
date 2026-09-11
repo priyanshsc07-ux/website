@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 export default function AnimatedHeroBackground(): JSX.Element {
@@ -21,6 +21,18 @@ export default function AnimatedHeroBackground(): JSX.Element {
   const mouseCurrent = useRef({ x: 0, y: 0 });
   const mouseTarget = useRef({ x: 0, y: 0 });
   const supportsFinePointer = useRef(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+
+  useEffect(() => {
+    const scheduleVideoLoad = () => setShouldLoadVideo(true);
+    const idleCallback = window.requestIdleCallback?.(scheduleVideoLoad, { timeout: 1200 });
+    const timeoutId = idleCallback === undefined ? window.setTimeout(scheduleVideoLoad, 300) : undefined;
+
+    return () => {
+      if (idleCallback !== undefined) window.cancelIdleCallback(idleCallback);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, []);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -97,11 +109,13 @@ export default function AnimatedHeroBackground(): JSX.Element {
       onMouseLeave={handleMouseLeave}
     >
       <motion.video
-        src="/hero-video.mp4"
+        src={shouldLoadVideo ? '/hero-video.mp4' : undefined}
+        poster={primaryImageUrl}
         autoPlay
         muted
         loop
         playsInline
+        preload="metadata"
         className="block h-full w-full max-w-full object-cover object-center"
         style={{
           filter: 'brightness(1.05) contrast(1.08) saturate(1.04)',
@@ -138,4 +152,3 @@ export default function AnimatedHeroBackground(): JSX.Element {
     </motion.div>
   );
 }
-

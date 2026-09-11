@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import { getOptimizedImageUrl } from '@/lib/cloudinary';
 
 type Product = {
   id: number;
@@ -78,9 +79,10 @@ export default function ImageGallery({ product }: ImageGalleryProps) {
         className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] border border-white/10 bg-[#0a0a0a] shadow-[0_24px_80px_rgba(0,0,0,0.55)]"
       >
         <img
-          src={current}
+          src={getOptimizedImageUrl(current, 1200)}
           alt={product.name}
           className="h-full w-full object-contain"
+          decoding="async"
           onError={(e) => {
             e.currentTarget.src = FALLBACK;
           }}
@@ -108,9 +110,11 @@ export default function ImageGallery({ product }: ImageGalleryProps) {
                 }`}
               >
                 <img
-                  src={image}
+                  src={getOptimizedImageUrl(image, 320)}
                   alt={`${product.name} — view ${index + 1}`}
                   className="h-full w-full object-contain bg-[#f8f8f8]"
+                  loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.src = FALLBACK;
                   }}

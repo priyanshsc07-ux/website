@@ -18,9 +18,10 @@ export default function WhatsAppButton() {
     >
       <span className="flex items-center justify-center">
         <img
-          src='https://res.cloudinary.com/de9gbymdf/image/upload/v1778423070/images-removebg-preview_xn3tyi.png'
+          src='https://res.cloudinary.com/de9gbymdf/image/upload/f_auto,q_auto,w_64,c_limit/v1778423070/images-removebg-preview_xn3tyi.png'
           alt="WhatsApp"
           className="h-5 w-5 object-contain"
+          decoding="async"
         />
       </span>
 

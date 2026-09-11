@@ -40,9 +40,10 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
         <Link href="/" className="flex items-center" aria-label="DRAVON WEAR home">
           <img
-            src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778421559/remove-bag_jicfcq.png"
+            src="https://res.cloudinary.com/de9gbymdf/image/upload/f_auto,q_auto,w_256,c_limit/v1778421559/remove-bag_jicfcq.png"
             alt="DRAVON WEAR"
             className="h-16 w-auto"
+            decoding="async"
           />
         </Link>
 

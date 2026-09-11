@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { getOptimizedImageUrl } from '@/lib/cloudinary';
 
 type Product = {
   id: number;
@@ -24,12 +25,14 @@ export default function ProductCard({ product }: { product: Product }) {
       >
         <div className="relative overflow-hidden h-[500px] bg-black">
           <img
-            src={product.image}
+            src={getOptimizedImageUrl(product.image, 900)}
             alt={product.name}
             onError={(e) => {
               e.currentTarget.src = 'https://res.cloudinary.com/de9gbymdf/image/upload/v1778400310/WhatsApp_Image_2026-05-10_at_12.59.40_PM_zaphqz.jpg';
             }}
             className="h-full w-full object-contain transition duration-700 group-hover:scale-105"
+            loading="lazy"
+            decoding="async"
           />
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
         </div>
