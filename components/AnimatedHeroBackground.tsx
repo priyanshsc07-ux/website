@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 export default function AnimatedHeroBackground(): JSX.Element {
@@ -21,18 +21,6 @@ export default function AnimatedHeroBackground(): JSX.Element {
   const mouseCurrent = useRef({ x: 0, y: 0 });
   const mouseTarget = useRef({ x: 0, y: 0 });
   const supportsFinePointer = useRef(false);
-  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
-
-  useEffect(() => {
-    const scheduleVideoLoad = () => setShouldLoadVideo(true);
-    const idleCallback = window.requestIdleCallback?.(scheduleVideoLoad, { timeout: 1200 });
-    const timeoutId = idleCallback === undefined ? window.setTimeout(scheduleVideoLoad, 300) : undefined;
-
-    return () => {
-      if (idleCallback !== undefined) window.cancelIdleCallback(idleCallback);
-      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
-    };
-  }, []);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -103,20 +91,19 @@ export default function AnimatedHeroBackground(): JSX.Element {
   return (
     <motion.div
       ref={containerRef}
-      className="relative isolate w-full flex items-center justify-center overflow-hidden rounded-[32px] bg-black"
+      className="relative isolate w-full flex items-center justify-center overflow-hidden rounded-[24px] sm:rounded-[32px] bg-black min-h-[440px] sm:min-h-0 aspect-[4/5] sm:aspect-auto shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
       whileHover={shouldReduceMotion ? undefined : 'hover'}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
       <motion.video
-        src={shouldLoadVideo ? '/hero-video.mp4' : undefined}
+        src="/hero-video.mp4"
         poster={primaryImageUrl}
         autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
-        className="block h-full w-full max-w-full object-cover object-center"
+        className="block h-full w-full max-w-full min-h-[440px] sm:min-h-0 object-cover object-center"
         style={{
           filter: 'brightness(1.05) contrast(1.08) saturate(1.04)',
           maxHeight: '100%',

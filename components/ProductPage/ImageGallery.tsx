@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { getOptimizedImageUrl } from '@/lib/cloudinary';
 
 type Product = {
   id: number;
@@ -14,26 +13,25 @@ type Product = {
   description: string;
   image: string;
   whatsappMessage: string;
-  /** Optional static extras from catalog JSON (same shape as admin-managed URLs). */
   additionalImages?: string[];
 };
 
 interface ImageGalleryProps {
   product: Product;
+  selectedImageUrl?: string;
 }
 
-const FALLBACK =
-  'https://res.cloudinary.com/de9gbymdf/image/upload/v1778400310/WhatsApp_Image_2026-05-10_at_12.59.40_PM_zaphqz.jpg';
+const FALLBACK = '/images/products/carpenters-oversized-tee-black.jpg';
 
 function mergeGallery(main: string, jsonExtras: string[] | undefined, apiExtras: string[]): string[] {
-  const trimmedMain = main.trim();
-  const fromJson = (jsonExtras ?? []).map((u) => u.trim()).filter(Boolean);
-  const fromApi = apiExtras.map((u) => u.trim()).filter(Boolean);
-  const ordered = [trimmedMain, ...fromJson, ...fromApi];
+  const trimmedMain = (main || '').trim();
+  const fromJson = (jsonExtras ?? []).map((u) => (u || '').trim()).filter(Boolean);
+  const fromApi = apiExtras.map((u) => (u || '').trim()).filter(Boolean);
+  const ordered = [trimmedMain, ...fromJson, ...fromApi].filter(Boolean);
   return Array.from(new Set(ordered));
 }
 
-export default function ImageGallery({ product }: ImageGalleryProps) {
+export default function ImageGallery({ product, selectedImageUrl }: ImageGalleryProps) {
   const [selectedImage, setSelectedImage] = useState(0);
   const [apiExtras, setApiExtras] = useState<string[]>([]);
 
@@ -60,15 +58,16 @@ export default function ImageGallery({ product }: ImageGalleryProps) {
   );
 
   useEffect(() => {
-    setSelectedImage(0);
-  }, [product.id]);
-
-  useEffect(() => {
-    setSelectedImage((i) => Math.min(i, Math.max(0, galleryImages.length - 1)));
-  }, [galleryImages.length]);
+    if (selectedImageUrl) {
+      const idx = galleryImages.findIndex((img) => img === selectedImageUrl);
+      if (idx !== -1) {
+        setSelectedImage(idx);
+      }
+    }
+  }, [selectedImageUrl, galleryImages]);
 
   const safeIndex = Math.min(selectedImage, Math.max(0, galleryImages.length - 1));
-  const current = galleryImages[safeIndex] ?? product.image.trim();
+  const current = selectedImageUrl || galleryImages[safeIndex] || product.image?.trim() || FALLBACK;
 
   return (
     <div className="space-y-5">
@@ -79,16 +78,15 @@ export default function ImageGallery({ product }: ImageGalleryProps) {
         className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] border border-white/10 bg-[#0a0a0a] shadow-[0_24px_80px_rgba(0,0,0,0.55)]"
       >
         <img
-          src={getOptimizedImageUrl(current, 1200)}
+          src={current}
           alt={product.name}
           className="h-full w-full object-contain"
-          decoding="async"
           onError={(e) => {
             e.currentTarget.src = FALLBACK;
           }}
         />
         {galleryImages.length > 1 && (
-          <div className="absolute left-4 top-4 rounded-full bg-black/50 px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md">
+          <div className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md border border-white/10">
             {safeIndex + 1} / {galleryImages.length}
           </div>
         )}
@@ -96,25 +94,23 @@ export default function ImageGallery({ product }: ImageGalleryProps) {
 
       {galleryImages.length > 1 && (
         <div>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-zinc-500">Gallery</p>
-          <div className="grid grid-cols-4 gap-3 sm:grid-cols-4">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-zinc-500">All Views & Colors</p>
+          <div className="grid grid-cols-5 gap-3">
             {galleryImages.map((image, index) => (
               <motion.button
                 key={`${image}-${index}`}
                 type="button"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
                 onClick={() => setSelectedImage(index)}
-                className={`relative aspect-[4/5] overflow-hidden rounded-2xl border-2 transition ${
-                  safeIndex === index ? 'border-white shadow-[0_0_0_1px_rgba(255,255,255,0.2)]' : 'border-white/15 hover:border-white/35'
+                className={`relative aspect-[4/5] overflow-hidden rounded-2xl border-2 transition bg-[#0a0a0a] ${
+                  safeIndex === index ? 'border-white shadow-[0_0_12px_rgba(255,255,255,0.25)]' : 'border-white/15 hover:border-white/35 opacity-70 hover:opacity-100'
                 }`}
               >
                 <img
-                  src={getOptimizedImageUrl(image, 320)}
+                  src={image}
                   alt={`${product.name} — view ${index + 1}`}
-                  className="h-full w-full object-contain bg-[#f8f8f8]"
-                  loading="lazy"
-                  decoding="async"
+                  className="h-full w-full object-contain"
                   onError={(e) => {
                     e.currentTarget.src = FALLBACK;
                   }}

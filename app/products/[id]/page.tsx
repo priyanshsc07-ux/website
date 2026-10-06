@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import Navbar from '../../../components/Navbar';
 import WhatsAppButton from '../../../components/WhatsAppButton';
 import Footer from '../../../components/Footer';
@@ -13,8 +12,8 @@ import QuantitySelector from '../../../components/ProductPage/QuantitySelector';
 import ProductDetails from '../../../components/ProductPage/ProductDetails';
 import ReviewsSection from '../../../components/ProductPage/ReviewsSection';
 import RelatedProducts from '../../../components/ProductPage/RelatedProducts';
+import CheckoutModal from '../../../components/ProductPage/CheckoutModal';
 import productsData from '../../../data/products.json';
-import { CHECKOUT_STORAGE_KEY, createTemporaryOrderId } from '@/lib/checkout';
 
 type Product = {
   id: number;
@@ -30,12 +29,12 @@ type Product = {
 };
 
 export default function ProductPage({ params }: { params: { id: string } }) {
-  const router = useRouter();
   const productId = parseInt(params.id);
   const product = productsData.find((p) => p.id === productId) as Product | undefined;
 
   const [selectedSize, setSelectedSize] = useState('M');
   const [quantity, setQuantity] = useState(1);
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
   if (!product) {
     return (
@@ -63,46 +62,25 @@ export default function ProductPage({ params }: { params: { id: string } }) {
   const handleOrder = () => {
     const productUrl = window.location.href;
     const message = encodeURIComponent(
-      `Hello, I would like to order this product.
+      `Hello, I would like to order this product from DRAVON WEAR.
 
 Product: ${product.name}
 Price: ₹${product.discountPrice}
 
-Description:
-${product.description}
-
-Product Image:
-${product.image}
-
-Product Link:
-${productUrl}
-
 Size: ${selectedSize}
 Quantity: ${quantity}
 
-Please provide availability and delivery details.`
+Product Link: ${productUrl}
+
+Please confirm availability and delivery details.`
     );
     const whatsappUrl = `https://api.whatsapp.com/send?phone=917559421641&text=${message}`;
     window.open(whatsappUrl, '_blank');
   };
 
-  const handleContinueToCheckout = () => {
-    const checkoutData = {
-      productId: product.id,
-      productName: product.name,
-      selectedSize,
-      quantity,
-      productPrice: product.discountPrice,
-      orderId: createTemporaryOrderId(),
-    };
-
-    window.sessionStorage.setItem(CHECKOUT_STORAGE_KEY, JSON.stringify(checkoutData));
-    router.push('/checkout');
-  };
-
-  // Get related products (same category, different product)
+  // Get related products (different product)
   const relatedProducts = productsData
-    .filter((p) => p.category === product.category && p.id !== product.id)
+    .filter((p) => p.id !== product.id)
     .slice(0, 3);
 
   return (
@@ -136,15 +114,15 @@ Please provide availability and delivery details.`
           <ImageGallery product={product} />
 
           {/* Product Info */}
-          <div className="space-y-9 lg:sticky lg:top-28">
+          <div className="space-y-8 lg:sticky lg:top-28">
             {/* Category */}
             <div>
-              <p className="mb-4 text-xs uppercase tracking-[0.35em] text-accent">{product.category}</p>
+              <p className="mb-2 text-xs uppercase tracking-[0.35em] text-accent">{product.category}</p>
             </div>
 
             {/* Name and Rating */}
             <div className="space-y-4">
-              <h1 className="text-4xl font-semibold leading-[1.08] text-white lg:text-[2.75rem]">{product.name}</h1>
+              <h1 className="text-3xl font-bold leading-[1.1] text-white lg:text-[2.5rem]">{product.name}</h1>
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-1">
                   {[...Array(5)].map((_, i) => (
@@ -158,7 +136,7 @@ Please provide availability and delivery details.`
             </div>
 
             {/* Price Section */}
-            <div className="space-y-2 rounded-[24px] border border-white/10 bg-white/[0.04] p-7">
+            <div className="space-y-2 rounded-[24px] border border-white/10 bg-white/[0.04] p-6">
               <div className="flex items-baseline gap-3">
                 <p className="text-4xl font-bold text-white">₹{product.discountPrice.toLocaleString()}</p>
                 <p className="text-xl text-accent line-through">₹{product.originalPrice.toLocaleString()}</p>
@@ -167,7 +145,7 @@ Please provide availability and delivery details.`
             </div>
 
             {/* Description */}
-            <p className="text-base leading-8 text-accent">{product.description}</p>
+            <p className="text-base leading-7 text-zinc-300">{product.description}</p>
 
             {/* Size Selection */}
             <SizeSelector sizes={product.sizes} selectedSize={selectedSize} onSizeChange={setSelectedSize} />
@@ -175,29 +153,35 @@ Please provide availability and delivery details.`
             {/* Quantity */}
             <QuantitySelector quantity={quantity} onQuantityChange={setQuantity} />
 
-            {/* Order Button */}
-            <button
-              onClick={handleOrder}
-              className="w-full bg-white text-black font-semibold py-4 rounded-full text-lg uppercase tracking-[0.16em] transition hover:bg-white/90 flex items-center justify-center gap-2"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M3 1a1 1 0 011-1h2.153a1 1 0 01.986.823l.22 1.312h2.325l.22-1.312A1 1 0 0110.847 0h2.306a1 1 0 01.986.823l.22 1.312h2.325l.22-1.312a1 1 0 01.986-.823h2.153a1 1 0 011 1v2h1a1 1 0 011 1v2h1a1 1 0 110 2h-1v8a3 3 0 01-3 3H5a3 3 0 01-3-3V8H1a1 1 0 110-2h1V4a1 1 0 011-1h1V2z" />
-              </svg>
-              Order on WhatsApp
-            </button>
+            {/* Order & Checkout Buttons */}
+            <div className="space-y-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setIsCheckoutOpen(true)}
+                className="w-full bg-white text-black font-bold py-4 rounded-full text-sm uppercase tracking-[0.16em] transition hover:bg-white/90 flex items-center justify-center gap-2 shadow-lg"
+              >
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                Buy Now · Pay Online / QR
+              </button>
 
-            <button
-              type="button"
-              onClick={handleContinueToCheckout}
-              className="w-full rounded-full border border-white/30 bg-white/5 py-4 text-lg font-semibold uppercase tracking-[0.16em] text-white transition hover:border-white/60 hover:bg-white/10"
-            >
-              Continue to Checkout
-            </button>
+              <button
+                type="button"
+                onClick={handleOrder}
+                className="w-full border border-white/20 bg-black/40 text-emerald-400 font-semibold py-3.5 rounded-full text-xs uppercase tracking-[0.16em] transition hover:bg-emerald-950/20 hover:border-emerald-500/40 flex items-center justify-center gap-2"
+              >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.77 14.07c-.24.67-1.4 1.24-1.93 1.29-.49.05-.98.08-3.18-.83-2.62-1.08-4.31-3.74-4.44-3.92-.13-.17-1.06-1.41-1.06-2.69 0-1.28.67-1.91.91-2.17.24-.26.52-.33.7-.33.18 0 .36 0 .52.01.17.01.39-.06.61.47.23.55.78 1.91.85 2.05.07.14.12.3.02.49-.09.19-.14.3-.28.47-.14.16-.3.37-.43.49-.14.14-.29.29-.12.58.17.28.74 1.22 1.59 1.98 1.09.98 2.01 1.28 2.3 1.42.29.14.46.12.63-.08.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.26.09 1.66.78 1.95.92.29.14.48.22.55.34.07.12.07.7-.17 1.37z" />
+                </svg>
+                Order on WhatsApp
+              </button>
+            </div>
 
             {/* Availability */}
             <div className="flex items-center gap-2 text-sm text-zinc-400">
               <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.55)]" aria-hidden />
-              <span>In stock</span>
+              <span>In stock • 100% Genuine 240 GSM Cotton</span>
             </div>
           </div>
         </motion.div>
@@ -210,6 +194,15 @@ Please provide availability and delivery details.`
 
         {/* Related Products */}
         {relatedProducts.length > 0 && <RelatedProducts products={relatedProducts} />}
+
+        {/* Checkout Modal */}
+        <CheckoutModal
+          isOpen={isCheckoutOpen}
+          onClose={() => setIsCheckoutOpen(false)}
+          product={product}
+          selectedSize={selectedSize}
+          quantity={quantity}
+        />
       </main>
 
       <Footer />

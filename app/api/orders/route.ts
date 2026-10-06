@@ -1,77 +1,111 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createOrder, OrderPaymentMethod } from '@/lib/orders';
+import productsData from '../../../data/products.json';
+import {
+  validateFullName,
+  validateIndianMobile,
+  validatePincode,
+  calculateOrderPricing,
+} from '../../../lib/validation';
+import { isEligibleForFirstOrderCoupon, saveOrder, OrderRecord } from '../../../lib/ordersDb';
 
 export const dynamic = 'force-dynamic';
 
-const paymentMethods: OrderPaymentMethod[] = [
-  'phonepe',
-  'google-pay',
-  'whatsapp-payment',
-  'other-upi-app',
-];
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
-
-export async function POST(request: NextRequest) {
-  let body: Record<string, unknown>;
+export async function POST(req: NextRequest) {
   try {
-    const parsed: unknown = await request.json();
-    if (!isRecord(parsed)) return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
-    body = parsed;
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON.' }, { status: 400 });
-  }
+    const body = await req.json();
 
-  const customer = isRecord(body.customer) ? body.customer : null;
-  const paymentMethod = body.paymentMethod;
-  if (
-    typeof body.productId !== 'number' ||
-    typeof body.size !== 'string' ||
-    typeof body.quantity !== 'number' ||
-    typeof paymentMethod !== 'string' ||
-    !paymentMethods.includes(paymentMethod as OrderPaymentMethod) ||
-    !customer ||
-    typeof customer.name !== 'string' ||
-    typeof customer.mobile !== 'string' ||
-    typeof customer.address !== 'string' ||
-    typeof customer.pincode !== 'string' ||
-    typeof customer.city !== 'string' ||
-    typeof customer.state !== 'string'
-  ) {
-    return NextResponse.json({ error: 'Incomplete or invalid order details.' }, { status: 400 });
-  }
+    // 1. Validate Customer Name
+    const nameValidation = validateFullName(body.name);
+    if (!nameValidation.isValid || !nameValidation.normalizedValue) {
+      return NextResponse.json({ error: nameValidation.error || 'Please enter your full name.' }, { status: 400 });
+    }
 
-  try {
-    const order = await createOrder({
-      productId: body.productId,
-      size: body.size,
-      quantity: body.quantity,
-      paymentMethod: paymentMethod as OrderPaymentMethod,
-      submissionReference: typeof body.submissionReference === 'string' ? body.submissionReference : undefined,
-      customer: {
-        name: customer.name,
-        mobile: customer.mobile,
-        address: customer.address,
-        pincode: customer.pincode,
-        city: customer.city,
-        state: customer.state,
-      },
-    });
+    // 2. Validate Customer Mobile Number
+    const phoneValidation = validateIndianMobile(body.phone);
+    if (!phoneValidation.isValid || !phoneValidation.normalizedValue) {
+      return NextResponse.json({ error: phoneValidation.error || 'Please enter a valid 10-digit mobile number.' }, { status: 400 });
+    }
+
+    // 3. Validate Delivery Address
+    const rawAddress = (body.address || '').trim();
+    if (!rawAddress || rawAddress.length < 5) {
+      return NextResponse.json({ error: 'Please enter a complete delivery address (minimum 5 characters).' }, { status: 400 });
+    }
+
+    // 4. Validate Pincode (Optional)
+    const pincodeValidation = validatePincode(body.pincode);
+    if (!pincodeValidation.isValid) {
+      return NextResponse.json({ error: pincodeValidation.error || 'Please enter a valid 6-digit pincode or leave it empty.' }, { status: 400 });
+    }
+
+    // 5. Validate Product
+    const productId = Number(body.productId);
+    const product = productsData.find((p) => p.id === productId);
+    if (!product) {
+      return NextResponse.json({ error: 'Invalid product selected.' }, { status: 400 });
+    }
+
+    // 6. Validate Size and Quantity
+    const size = (body.size || '').trim();
+    if (!product.sizes.includes(size)) {
+      return NextResponse.json({ error: `Selected size "${size}" is not available for this product.` }, { status: 400 });
+    }
+
+    const quantity = Math.max(1, Number(body.quantity) || 1);
+    const subtotal = product.discountPrice * quantity;
+
+    // 7. Validate First-Order Coupon Eligibility
+    const rawCoupon = body.couponCode;
+    const isEligibleForCoupon = await isEligibleForFirstOrderCoupon(phoneValidation.normalizedValue);
+
+    // 8. Server-side authoritative calculation
+    const paymentMethod: 'upi' | 'cod' | 'whatsapp' = ['upi', 'cod', 'whatsapp'].includes(body.paymentMethod)
+      ? body.paymentMethod
+      : 'upi';
+
+    const pricing = calculateOrderPricing(subtotal, rawCoupon, paymentMethod, isEligibleForCoupon);
+
+    // 9. Generate Order Record
+    const orderId = `DV-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    
+    // Status is strictly PENDING until payment or verification step
+    let initialStatus: OrderRecord['status'] = 'PENDING_PAYMENT';
+    if (paymentMethod === 'cod') {
+      initialStatus = 'COD_PENDING_CONFIRMATION';
+    } else if (paymentMethod === 'whatsapp') {
+      initialStatus = 'WHATSAPP_INQUIRY_PENDING';
+    }
+
+    const orderRecord: OrderRecord = {
+      orderId,
+      createdAt: new Date().toISOString(),
+      customerName: nameValidation.normalizedValue,
+      customerPhone: phoneValidation.normalizedValue,
+      address: rawAddress,
+      pincode: pincodeValidation.normalizedValue || '',
+      productId: product.id,
+      productName: product.name,
+      size,
+      quantity,
+      subtotal: pricing.subtotal,
+      couponCode: pricing.couponCode,
+      discountAmount: pricing.discountAmount,
+      shippingAmount: pricing.shippingAmount,
+      codCharge: pricing.codCharge,
+      finalTotal: pricing.finalTotal,
+      paymentMethod,
+      status: initialStatus,
+    };
+
+    await saveOrder(orderRecord);
 
     return NextResponse.json({
-      orderId: order.public_order_id,
-      submissionReference: order.submission_reference,
-      status: order.order_status,
-      paymentStatus: order.payment_status,
-      paymentMethod: order.payment_method,
-      totalAmount: order.total_amount,
+      success: true,
+      order: orderRecord,
+      pricing,
     });
-  } catch (error) {
-    console.error('Order creation failed', error);
-    const message = error instanceof Error ? error.message : 'Unable to create order.';
-    const status = message.includes('SUPABASE_') ? 503 : 400;
-    return NextResponse.json({ error: status === 503 ? 'Order service is not configured.' : message }, { status });
+  } catch {
+    return NextResponse.json({ error: 'Server error while creating order.' }, { status: 500 });
   }
 }
+

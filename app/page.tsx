@@ -24,14 +24,14 @@ export default function HomePage() {
       : productsData.filter(
           (product) => product.category === activeCategory
         ),
-  [activeCategory]
-);
+    [activeCategory]
+  );
   return (
     <div className="min-h-screen bg-surface text-ink">
       <Navbar />
       <WhatsAppButton />
 
-      <main className="mx-auto max-w-7xl px-6 py-6 lg:px-10 pt-20">
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 py-6 lg:px-10 pt-20">
         <section id="home" className="relative w-full bg-black">
           <AnimatedHeroBackground />
         </section>
@@ -65,7 +65,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid gap-6 xl:grid-cols-3 lg:grid-cols-2">
+          <div className="grid gap-6 xl:grid-cols-3 lg:grid-cols-2 md:grid-cols-2">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -105,8 +105,6 @@ export default function HomePage() {
                 src="https://res.cloudinary.com/de9gbymdf/image/upload/q_auto/f_auto/v1780840981/13ad78d4-8759-4110-b4ac-b15aaf6d29ed_bndu4y.jpg"
                 alt="Premium fashion collection"
                 className="w-full min-h-[420px] object-cover"
-                loading="lazy"
-                decoding="async"
               />
             </motion.div>
           </div>
@@ -136,7 +134,7 @@ export default function HomePage() {
               </div>
               <div className="p-6 text-center md:text-left">
                 <p className="text-sm uppercase tracking-[0.3em] text-accent">Shipping</p>
-                <p className="mt-4 text-lg font-semibold text-white">₹100 shipping below ₹1,000. Free shipping on orders of ₹1,000 or more.</p>
+                <p className="mt-4 text-lg font-semibold text-white">Free shipping above ₹1000</p>
               </div>
               <div className="p-6 text-center md:text-left">
                 <p className="text-sm uppercase tracking-[0.3em] text-accent">Fabric</p>
@@ -230,8 +228,6 @@ export default function HomePage() {
                 src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400310/WhatsApp_Image_2026-05-10_at_12.59.40_PM_zaphqz.jpg"
                 alt="DRAVON WEAR brand aesthetic"
                 className="w-full min-h-[420px] object-cover"
-                loading="lazy"
-                decoding="async"
               />
             </motion.div>
           </div>

@@ -1,0 +1,45 @@
+import { NextRequest, NextResponse } from 'next/server';
+import productsData from '../../../../data/products.json';
+import { calculateOrderPricing, validateIndianMobile } from '../../../../lib/validation';
+import { isEligibleForFirstOrderCoupon } from '../../../../lib/ordersDb';
+
+export const dynamic = 'force-dynamic';
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const productId = Number(body.productId);
+    const quantity = Math.max(1, Number(body.quantity) || 1);
+    const rawCoupon = body.couponCode;
+    const paymentMethod = body.paymentMethod || 'upi';
+    const rawPhone = body.phone;
+
+    const product = productsData.find((p) => p.id === productId);
+    if (!product) {
+      return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+    }
+
+    const subtotal = product.discountPrice * quantity;
+
+    let isEligible = true;
+    if (rawPhone) {
+      const phoneValidation = validateIndianMobile(rawPhone);
+      if (phoneValidation.isValid && phoneValidation.normalizedValue) {
+        isEligible = await isEligibleForFirstOrderCoupon(phoneValidation.normalizedValue);
+      }
+    }
+
+    const breakdown = calculateOrderPricing(subtotal, rawCoupon, paymentMethod, isEligible);
+
+    return NextResponse.json({
+      productId: product.id,
+      productName: product.name,
+      unitPrice: product.discountPrice,
+      quantity,
+      ...breakdown,
+    });
+  } catch {
+    return NextResponse.json({ error: 'Failed to calculate order pricing' }, { status: 500 });
+  }
+}
+

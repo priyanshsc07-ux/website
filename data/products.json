@@ -1,60 +1,36 @@
 [
   {
     "id": 1,
-    "name": "Varsity Graphic Oversized Tee",
+    "name": "Carpenters Graphic Oversized Tee",
     "category": "oversized tshirts",
-    "originalPrice": 499,
-    "discountPrice": 349,
-    "sizes": ["S", "M", "L", "XL"],
-    "description": "Bold aesthetics and a loose-cut design made for those who want to lead the campus trend.",
-    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777494/fixed_image_2_1_t3vvzn.png",
-    "whatsappMessage": "Hi, I want to order Varsity Graphic Oversized Tee from DRAVON WEAR.",
+    "originalPrice": 799,
+    "discountPrice": 449,
+    "sizes": ["M", "L"],
+    "description": "Bold aesthetics and heavyweight 240 GSM pure combed cotton oversized silhouette featuring the signature 'Carpenters' graphic print, drop shoulder fit, and luxury street drape.",
+    "image": "/images/products/carpenters-oversized-tee-black.jpg",
+    "whatsappMessage": "Hi, I want to order Carpenters Graphic Oversized Tee from DRAVON WEAR.",
     "additionalImages": [
-      "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777499/fixed_image_1_djfnm7.png",
-      "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777494/fixed_image_3_plgjir.png"
+      "/images/products/carpenters-oversized-tee-maroon.jpg",
+      "/images/products/carpenters-oversized-tee-cream.jpg",
+      "/images/products/carpenters-oversized-tee-orange.jpg",
+      "/images/products/carpenters-oversized-tee-white.jpg"
     ]
   },
   {
     "id": 2,
-    "name": "Retro Street Polo",
-    "category": "premium polos",
-    "originalPrice": 429,
-    "discountPrice": 289,
-    "sizes": ["S", "M", "L", "XL"],
-    "description": "Vintage-inspired collar details meet a modern baggy style for the ultimate retro-cool vibe.",
-    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777499/fixed_image_1_djfnm7.png",
-    "whatsappMessage": "Hi, I want to order Retro Street Polo from DRAVON WEAR.",
-    "additionalImages": [
-      "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777494/fixed_image_2_1_t3vvzn.png"
-    ]
-  },
-  {
-    "id": 3,
-    "name": "Essential Boxy Tee",
+    "name": "Saints Vintage Long Sleeve Tee",
     "category": "oversized tshirts",
-    "originalPrice": 429,
-    "discountPrice": 249,
-    "sizes": ["S", "M", "L", "XL"],
-    "description": "A minimalist's dream—heavyweight cotton with a relaxed drop-shoulder for the perfect street silhouette.",
-    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777494/fixed_image_3_plgjir.png",
-    "whatsappMessage": "Hi, I want to order Essential Boxy Tee from DRAVON WEAR.",
+    "originalPrice": 899,
+    "discountPrice": 549,
+    "sizes": ["M", "L", "XL"],
+    "description": "Gothic cross aesthetics with relaxed drop shoulders, heavyweight 240 GSM pure combed cotton construction, and premium vintage streetwear styling.",
+    "image": "/images/products/saints-vintage-long-sleeve-1.jpg",
+    "whatsappMessage": "Hi, I want to order Saints Vintage Long Sleeve Tee from DRAVON WEAR.",
     "additionalImages": [
-      "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777499/fixed_image_1_djfnm7.png",
-      "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777494/fixed_image_2_1_t3vvzn.png"
-    ]
-  },
-  {
-    "id": 4,
-    "name": "Dual-Tone Baggy Polo",
-    "category": "premium polos",
-    "originalPrice": 449,
-    "discountPrice": 299,
-    "sizes": ["S", "M", "L", "XL"],
-    "description": "Classic polo collar combined with a modern oversized fit for a clean, premium look.",
-    "image": "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777506/ChatGPT_Image_May_14_2026_10_19_23_PM_p70lrt.png",
-    "whatsappMessage": "Hi, I want to order Dual-Tone Baggy Polo from DRAVON WEAR.",
-    "additionalImages": [
-      "https://res.cloudinary.com/de9gbymdf/image/upload/v1778777499/fixed_image_1_djfnm7.png"
+      "/images/products/saints-vintage-long-sleeve-2.jpg",
+      "/images/products/saints-vintage-long-sleeve-3.jpg",
+      "/images/products/saints-vintage-long-sleeve-4.jpg",
+      "/images/products/saints-vintage-long-sleeve-5.jpg"
     ]
   }
 ]

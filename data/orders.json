@@ -1,0 +1,22 @@
+[
+  {
+    "orderId": "DV-1791302559428-8800",
+    "createdAt": "2026-10-06T16:02:39.428Z",
+    "customerName": "rahul shrma",
+    "customerPhone": "9158131641",
+    "address": "sindhi colony malegao",
+    "pincode": "",
+    "productId": 1,
+    "productName": "Carpenters Graphic Oversized Tee",
+    "size": "M",
+    "quantity": 1,
+    "subtotal": 449,
+    "couponCode": "FIRST20",
+    "discountAmount": 90,
+    "shippingAmount": 50,
+    "codCharge": 0,
+    "finalTotal": 409,
+    "paymentMethod": "upi",
+    "status": "PENDING_PAYMENT"
+  }
+]
