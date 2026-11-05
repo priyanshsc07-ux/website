@@ -6,7 +6,7 @@
 <title>DRAVON WEAR | Own Every Moment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #0c0d10;
@@ -204,30 +204,56 @@
   .btn:focus-visible, .nav a:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
 
 
-  /* Marquee */
+  /* Marquee Announcement Bar */
   .marquee {
-    border-top: 1px solid var(--line);
+    position: relative;
+    width: 100%;
     overflow: hidden;
+    background-color: #0E0E12;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 28px 0;
     white-space: nowrap;
-    background: rgba(12,13,16,.75);
-    backdrop-filter: blur(8px);
+    user-select: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
   }
+
   .marquee__track {
     display: inline-flex;
-    animation: slide 28s linear infinite;
+    width: max-content;
+    will-change: transform;
+    animation: marquee-scroll 25s linear infinite;
   }
-  .marquee__track span {
-    font-family: var(--display);
-    font-weight: 800;
+
+  /* Pause on hover */
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+  .marquee__group {
+    display: inline-flex;
+    align-items: center;
+    gap: 60px;
+    padding-right: 60px;
+  }
+
+  .marquee-item {
+    font-family: "Bebas Neue", "Oswald", -apple-system, sans-serif;
     font-size: 22px;
-    letter-spacing: .08em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    padding: 14px 28px;
-    color: var(--steel);
+    line-height: 1;
+    display: inline-block;
   }
-  .marquee__track span:nth-child(even) { color: var(--bone); }
-  .marquee__track span.highlight { color: var(--ice); }
-  @keyframes slide { to { transform: translateX(-50%); } }
+
+  .marquee-item--gray { color: #9CA3AF; }
+  .marquee-item--white { color: #FFFFFF; }
+  .marquee-item--blue { color: #A5B4FC; }
+
+  @keyframes marquee-scroll {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
 
   /* ---------- SECTION HEADINGS ---------- */
   .section-tag {
@@ -930,16 +956,28 @@
     </div>
 
     <!-- Scrolling Marquee -->
-    <div class="marquee" aria-hidden="true">
+    <div class="marquee" role="region" aria-label="Announcements">
       <div class="marquee__track">
-        <span>Own every moment</span>
-        <span class="highlight">240 GSM cotton</span>
-        <span>Oversized fit</span>
-        <span class="highlight">Free shipping above ₹1000</span>
-        <span>Own every moment</span>
-        <span class="highlight">240 GSM cotton</span>
-        <span>Oversized fit</span>
-        <span class="highlight">Free shipping above ₹1000</span>
+        <div class="marquee__group">
+          <span class="marquee-item marquee-item--gray">OWN EVERY MOMENT</span>
+          <span class="marquee-item marquee-item--white">240 GSM COTTON</span>
+          <span class="marquee-item marquee-item--gray">OVERSIZED FIT</span>
+          <span class="marquee-item marquee-item--blue">FREE SHIPPING ABOVE ₹1000</span>
+          <span class="marquee-item marquee-item--gray">OWN EVERY MOMENT</span>
+          <span class="marquee-item marquee-item--white">240 GSM COTTON</span>
+          <span class="marquee-item marquee-item--gray">OVERSIZED FIT</span>
+          <span class="marquee-item marquee-item--blue">FREE SHIPPING ABOVE ₹1000</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee-item marquee-item--gray">OWN EVERY MOMENT</span>
+          <span class="marquee-item marquee-item--white">240 GSM COTTON</span>
+          <span class="marquee-item marquee-item--gray">OVERSIZED FIT</span>
+          <span class="marquee-item marquee-item--blue">FREE SHIPPING ABOVE ₹1000</span>
+          <span class="marquee-item marquee-item--gray">OWN EVERY MOMENT</span>
+          <span class="marquee-item marquee-item--white">240 GSM COTTON</span>
+          <span class="marquee-item marquee-item--gray">OVERSIZED FIT</span>
+          <span class="marquee-item marquee-item--blue">FREE SHIPPING ABOVE ₹1000</span>
+        </div>
       </div>
     </div>
   </section>

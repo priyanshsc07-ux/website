@@ -118,7 +118,12 @@ h1, h2, h3, h4, h5, h6, .font-display {
 .animate-marquee {
   display: inline-flex;
   white-space: nowrap;
-  animation: marqueeScroll 28s linear infinite;
+  will-change: transform;
+  animation: marqueeScroll 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 /* Respect prefers-reduced-motion */

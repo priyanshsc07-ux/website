@@ -76,32 +76,64 @@ export default function HeroSection() {
       </div>
 
       {/* Marquee Banner */}
-      <div className="w-full border-t border-[rgba(242,241,237,0.14)] overflow-hidden whitespace-nowrap bg-[#0c0d10]/80 backdrop-blur-md z-10" aria-hidden="true">
-        <div className="animate-marquee py-3.5">
-          <span className="font-display font-extrabold text-xl sm:text-2xl tracking-[0.08em] uppercase px-7 text-[#8b93a1]">
-            Own every moment
-          </span>
-          <span className="font-display font-extrabold text-xl sm:text-2xl tracking-[0.08em] uppercase px-7 text-[#f2f1ed]">
-            240 GSM cotton
-          </span>
-          <span className="font-display font-extrabold text-xl sm:text-2xl tracking-[0.08em] uppercase px-7 text-[#8b93a1]">
-            Oversized fit
-          </span>
-          <span className="font-display font-extrabold text-xl sm:text-2xl tracking-[0.08em] uppercase px-7 text-[#9bb8ff]">
-            Free shipping above ₹1000
-          </span>
-          <span className="font-display font-extrabold text-xl sm:text-2xl tracking-[0.08em] uppercase px-7 text-[#8b93a1]">
-            Own every moment
-          </span>
-          <span className="font-display font-extrabold text-xl sm:text-2xl tracking-[0.08em] uppercase px-7 text-[#f2f1ed]">
-            240 GSM cotton
-          </span>
-          <span className="font-display font-extrabold text-xl sm:text-2xl tracking-[0.08em] uppercase px-7 text-[#8b93a1]">
-            Oversized fit
-          </span>
-          <span className="font-display font-extrabold text-xl sm:text-2xl tracking-[0.08em] uppercase px-7 text-[#9bb8ff]">
-            Free shipping above ₹1000
-          </span>
+      <div
+        className="w-full border-t border-white/10 overflow-hidden whitespace-nowrap bg-[#0E0E12] py-7 select-none [mask-image:linear-gradient(to_right,transparent_0%,black_5%,black_95%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_5%,black_95%,transparent_100%)] z-10"
+        role="region"
+        aria-label="Announcements"
+      >
+        <div className="inline-flex w-max will-change-transform animate-marquee hover:[animation-play-state:paused]">
+          <div className="inline-flex items-center gap-[60px] pr-[60px]">
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#9CA3AF]">
+              OWN EVERY MOMENT
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#FFFFFF]">
+              240 GSM COTTON
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#9CA3AF]">
+              OVERSIZED FIT
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#A5B4FC]">
+              FREE SHIPPING ABOVE ₹1000
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#9CA3AF]">
+              OWN EVERY MOMENT
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#FFFFFF]">
+              240 GSM COTTON
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#9CA3AF]">
+              OVERSIZED FIT
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#A5B4FC]">
+              FREE SHIPPING ABOVE ₹1000
+            </span>
+          </div>
+          <div className="inline-flex items-center gap-[60px] pr-[60px]" aria-hidden="true">
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#9CA3AF]">
+              OWN EVERY MOMENT
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#FFFFFF]">
+              240 GSM COTTON
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#9CA3AF]">
+              OVERSIZED FIT
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#A5B4FC]">
+              FREE SHIPPING ABOVE ₹1000
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#9CA3AF]">
+              OWN EVERY MOMENT
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#FFFFFF]">
+              240 GSM COTTON
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#9CA3AF]">
+              OVERSIZED FIT
+            </span>
+            <span className="font-['Bebas_Neue','Oswald',sans-serif] text-[22px] tracking-[0.05em] uppercase leading-none text-[#A5B4FC]">
+              FREE SHIPPING ABOVE ₹1000
+            </span>
+          </div>
         </div>
       </div>
     </section>

@@ -5,14 +5,12 @@ import AnimatedBackground from '@/components/AnimatedBackground';
 
 const bigShoulders = Big_Shoulders_Display({
   subsets: ['latin'],
-  weight: ['700', '800', '900'],
   variable: '--font-big-shoulders',
   display: 'swap',
 });
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
   variable: '--font-dm-sans',
   display: 'swap',
 });
