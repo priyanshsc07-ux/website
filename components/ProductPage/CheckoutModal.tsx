@@ -210,7 +210,9 @@ export default function CheckoutModal({
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setFormErrors({ general: data.error || 'Failed to process order. Please check your details.' });
+        console.error('[CheckoutModal] Order creation failed:', data);
+        const errorMsg = data.details ? `${data.error} (${data.details})` : (data.error || 'Failed to process order. Please check your details.');
+        setFormErrors({ general: errorMsg });
         setIsSubmitting(false);
         return;
       }
@@ -222,8 +224,9 @@ export default function CheckoutModal({
       } else {
         setStep('payment');
       }
-    } catch {
-      setFormErrors({ general: 'Network error. Please try again.' });
+    } catch (err: any) {
+      console.error('[CheckoutModal] Network/Fetch error during order submit:', err);
+      setFormErrors({ general: 'Network error or server unreachable. Please try again.' });
     } finally {
       setIsSubmitting(false);
     }

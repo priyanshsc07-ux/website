@@ -5,10 +5,19 @@ import { validateIndianMobile } from '../../../../lib/validation';
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
+  let body: any;
   try {
-    const body = await req.json();
-    const rawCoupon = (body.couponCode || '').trim();
-    const rawPhone = (body.phone || '').trim();
+    body = await req.json();
+  } catch (parseErr: any) {
+    console.error('[POST /api/orders/validate-coupon] JSON parse error:', parseErr?.message);
+    return NextResponse.json({ isValid: false, error: 'Invalid JSON request payload.' }, { status: 400 });
+  }
+
+  console.log('[POST /api/orders/validate-coupon] Validating coupon:', JSON.stringify(body));
+
+  try {
+    const rawCoupon = String(body?.couponCode || '').trim();
+    const rawPhone = String(body?.phone || '').trim();
 
     if (!rawCoupon) {
       return NextResponse.json(
@@ -19,6 +28,7 @@ export async function POST(req: NextRequest) {
 
     const couponCode = rawCoupon.toUpperCase();
     if (couponCode !== 'FIRST20') {
+      console.warn('[POST /api/orders/validate-coupon] Invalid coupon code entered:', rawCoupon);
       return NextResponse.json(
         { isValid: false, error: 'Invalid coupon code.' },
         { status: 400 }
@@ -35,23 +45,25 @@ export async function POST(req: NextRequest) {
     }
 
     if (!isEligible) {
+      console.warn('[POST /api/orders/validate-coupon] Customer ineligible for FIRST20 (previous order exists):', rawPhone);
       return NextResponse.json(
         { isValid: false, error: 'This coupon is valid only on your first order.' },
         { status: 400 }
       );
     }
 
+    console.log('[POST /api/orders/validate-coupon] Coupon FIRST20 successfully applied for:', rawPhone || 'Guest');
     return NextResponse.json({
       isValid: true,
       couponCode: 'FIRST20',
       discountPercentage: 20,
       message: '✓ FIRST20 applied — 20% OFF',
     });
-  } catch {
+  } catch (error: any) {
+    console.error('[POST /api/orders/validate-coupon] Error validating coupon:', error);
     return NextResponse.json(
-      { isValid: false, error: 'Failed to validate coupon.' },
+      { isValid: false, error: 'Failed to validate coupon.', details: error?.message || 'Server error' },
       { status: 500 }
     );
   }
 }
-

@@ -6,8 +6,15 @@ import { isEligibleForFirstOrderCoupon } from '../../../../lib/ordersDb';
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
+  let body: any;
   try {
-    const body = await req.json();
+    body = await req.json();
+  } catch (parseErr: any) {
+    console.error('[POST /api/orders/calculate] JSON parse error:', parseErr?.message);
+    return NextResponse.json({ error: 'Invalid JSON request payload.' }, { status: 400 });
+  }
+
+  try {
     const productId = Number(body.productId);
     const quantity = Math.max(1, Number(body.quantity) || 1);
     const rawCoupon = body.couponCode;
@@ -16,6 +23,7 @@ export async function POST(req: NextRequest) {
 
     const product = productsData.find((p) => p.id === productId);
     if (!product) {
+      console.warn('[POST /api/orders/calculate] Product not found for ID:', productId);
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
 
@@ -38,8 +46,11 @@ export async function POST(req: NextRequest) {
       quantity,
       ...breakdown,
     });
-  } catch {
-    return NextResponse.json({ error: 'Failed to calculate order pricing' }, { status: 500 });
+  } catch (error: any) {
+    console.error('[POST /api/orders/calculate] Error calculating pricing:', error);
+    return NextResponse.json(
+      { error: 'Failed to calculate order pricing', details: error?.message || 'Server error' },
+      { status: 500 }
+    );
   }
 }
-
