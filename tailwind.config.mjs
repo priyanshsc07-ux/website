@@ -2,24 +2,26 @@
 export default {
   content: [
     './app/**/*.{js,ts,jsx,tsx}',
-    './components/**/*.{js,ts,jsx,tsx}'
+    './components/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
     extend: {
       colors: {
-        surface: '#0a0a0a',
-        ink: '#f4f4f4',
-        accent: '#b8b8b8',
-        panel: '#111111'
-      },
-      boxShadow: {
-        glow: '0 20px 80px rgba(0, 0, 0, 0.45)'
+        ink: '#0c0d10',
+        bone: '#f2f1ed',
+        ice: '#9bb8ff',
+        steel: '#8b93a1',
+        card: '#12141a',
+        surface: '#0c0d10',
+        panel: '#151720',
+        accent: '#9bb8ff',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif']
-      }
-    }
+        display: ['"Big Shoulders Display"', 'Impact', 'sans-serif'],
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        body: ['"DM Sans"', 'system-ui', 'sans-serif'],
+      },
+    },
   },
-  plugins: []
+  plugins: [],
 };
-

@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRAVON WEAR | Own Every Moment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0c0d10;
+    --steel: #8b93a1;
+    --bone: #f2f1ed;
+    --ice: #9bb8ff;
+    --line: rgba(242, 241, 237, 0.14);
+    --card: #12141a;
+    --card-hover: #171a22;
+    --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+    --body: "DM Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    background-color: var(--ink);
+    color: var(--bone);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+
+  /* Film grain overlay without white glow */
+  .film-grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Container */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 48px);
+  }
+
+  /* Nav */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px clamp(20px, 5vw, 64px);
+    background: linear-gradient(180deg, rgba(12,13,16,.85) 0%, rgba(12,13,16,0) 100%);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(242, 241, 237, 0.08);
+  }
+  .logo {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: .04em;
+    line-height: 1;
+    color: var(--bone);
+  }
+  .nav ul {
+    display: flex;
+    gap: clamp(16px, 3vw, 36px);
+    list-style: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--steel);
+    align-items: center;
+  }
+  .nav a:hover, .nav a:focus-visible { color: var(--bone); }
+  .nav .nav-cta {
+    border: 1px solid rgba(242,241,237,.25);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    transition: all .2s;
+  }
+  .nav .nav-cta:hover {
+    border-color: var(--ice);
+    background: rgba(155, 184, 255, 0.12);
+    color: var(--ice);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Model photo background: video -> hero.jpg poster -> gradient fallback */
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: radial-gradient(60% 70% at 72% 40%, #aeb4bf 0%, #4a4f59 38%, var(--ink) 75%);
+  }
+  .hero__media video, .hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% top;
+    display: block;
+  }
+
+  /* Overlay gradient: keeps text high contrast on left, model face visible on right */
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(12,13,16,.94) 0%, rgba(12,13,16,.65) 45%, rgba(12,13,16,.08) 85%, transparent 100%),
+      linear-gradient(0deg, rgba(12,13,16,.96) 0%, rgba(12,13,16,0) 35%);
+  }
+
+  .hero__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 120px clamp(20px, 5vw, 64px) clamp(28px, 5vh, 56px);
+  }
+
+  .headline {
+    font-family: var(--display);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(74px, 16vw, 230px);
+    line-height: .84;
+    letter-spacing: -.01em;
+    margin-bottom: clamp(20px, 3vh, 36px);
+  }
+  .headline span { display: block; overflow: hidden; }
+  .headline span i {
+    display: block;
+    font-style: normal;
+    transform: translateY(105%);
+    animation: rise .9s cubic-bezier(.2, .8, .2, 1) forwards;
+  }
+  .headline span:nth-child(2) i { animation-delay: .12s; }
+  .headline span:nth-child(3) i { animation-delay: .24s; }
+  @keyframes rise { to { transform: none; } }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .lede {
+    max-width: 44ch;
+    font-size: clamp(15px, 1.3vw, 18px);
+    line-height: 1.55;
+    color: #c9ccd3;
+    opacity: 0;
+    animation: fade .8s .7s forwards;
+  }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; opacity: 0; animation: fade .8s .85s forwards; }
+  @keyframes fade { to { opacity: 1; } }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    border: 1px solid var(--bone);
+    transition: background .2s, color .2s, border-color .2s, transform .2s;
+    cursor: pointer;
+  }
+  .btn--solid { background: var(--bone); color: var(--ink); }
+  .btn--solid:hover { background: var(--ice); border-color: var(--ice); color: var(--ink); }
+  .btn--ghost { background: transparent; color: var(--bone); border-color: rgba(242,241,237,.35); }
+  .btn--ghost:hover { background: rgba(242,241,237,.1); border-color: var(--bone); }
+  .btn:focus-visible, .nav a:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+
+
+  /* Marquee */
+  .marquee {
+    border-top: 1px solid var(--line);
+    overflow: hidden;
+    white-space: nowrap;
+    background: rgba(12,13,16,.75);
+    backdrop-filter: blur(8px);
+  }
+  .marquee__track {
+    display: inline-flex;
+    animation: slide 28s linear infinite;
+  }
+  .marquee__track span {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    color: var(--steel);
+  }
+  .marquee__track span:nth-child(even) { color: var(--bone); }
+  .marquee__track span.highlight { color: var(--ice); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ---------- SECTION HEADINGS ---------- */
+  .section-tag {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .35em;
+    color: var(--ice);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(34px, 5vw, 54px);
+    line-height: 1;
+    letter-spacing: -.01em;
+    color: var(--bone);
+  }
+
+  /* ---------- SHOP & PRODUCT CARDS ---------- */
+  .shop-section { padding: 90px 0; }
+  .shop-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; }
+  .filter-btn {
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--steel);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    border-color: var(--ice);
+    color: var(--ink);
+    background: var(--ice);
+  }
+
+  /* Centered larger cards grid (3-4 desktop, 1 mobile) */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 36px;
+    justify-content: center;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(155, 184, 255, 0.45);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 10;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    background: var(--ice);
+    color: var(--ink);
+  }
+  .product-badge.gold {
+    background: #f2f1ed;
+    color: var(--ink);
+  }
+
+  .product-media {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: #090a0d;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 24px;
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  .product-media img.img-hover {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* Hover shows second image */
+  .product-card:hover .product-media img.img-main {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  .product-card:hover .product-media img.img-hover {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  .product-body {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: var(--steel);
+    font-weight: 600;
+  }
+  .product-sizes { color: var(--ice); }
+  .product-title {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--bone);
+    letter-spacing: .02em;
+  }
+  .product-desc {
+    font-size: 14px;
+    color: #c9ccd3;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Color/view thumbnail selector inside card */
+  .product-variants {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(242,241,237,0.06);
+  }
+  .variants-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--steel);
+    display: flex;
+    justify-content: space-between;
+  }
+  .variants-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 0;
+  }
+  .variant-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 2px solid rgba(242,241,237,.15);
+    background: #090a0d;
+    cursor: pointer;
+    overflow: hidden;
+    padding: 2px;
+    transition: all .2s;
+    flex-shrink: 0;
+  }
+  .variant-thumb.active, .variant-thumb:hover {
+    border-color: var(--ice);
+    transform: scale(1.05);
+  }
+  .variant-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  /* Clean price display without MRP or discount percentage tags */
+  .product-pricing {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-top: 6px;
+  }
+  .price-current {
+    font-family: var(--display);
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--bone);
+  }
+
+  .product-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .action-btn {
+    padding: 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    text-align: center;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .action-btn-primary {
+    background: var(--bone);
+    color: var(--ink);
+    border: 1px solid var(--bone);
+  }
+  .action-btn-primary:hover {
+    background: var(--ice);
+    border-color: var(--ice);
+  }
+  .action-btn-wa {
+    background: rgba(37, 211, 102, 0.12);
+    color: #4ade80;
+    border: 1px solid rgba(37, 211, 102, 0.35);
+  }
+  .action-btn-wa:hover {
+    background: #25d366;
+    color: #0c0d10;
+    border-color: #25d366;
+  }
+
+  /* ---------- INFO STRIP (4 SMALL CARDS) ---------- */
+  .info-section {
+    padding: 70px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: rgba(18, 20, 26, 0.4);
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+  }
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color .2s, transform .2s;
+  }
+  .info-card:hover {
+    border-color: rgba(155, 184, 255, 0.35);
+    transform: translateY(-3px);
+  }
+  .info-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(155, 184, 255, 0.12);
+    border: 1px solid rgba(155, 184, 255, 0.25);
+    display: grid;
+    place-items: center;
+    color: var(--ice);
+  }
+  .info-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; }
+  .info-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: var(--ice);
+    font-weight: 700;
+  }
+  .info-title {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    color: var(--bone);
+    line-height: 1.15;
+  }
+
+  /* ---------- COLLECTION SHOWCASE ---------- */
+  .collection-section { padding: 90px 0; }
+  .collection-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    padding: clamp(28px, 5vw, 64px);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .collection-lead {
+    font-size: 18px;
+    color: #c9ccd3;
+    line-height: 1.6;
+    margin: 18px 0 0;
+  }
+  .collection-visual {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #090a0d;
+    border: 1px solid var(--line);
+    aspect-ratio: 4/5;
+  }
+  .collection-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---------- ABOUT SECTION ---------- */
+  .about-section { padding: 90px 0; }
+  .about-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    padding: clamp(32px, 5vw, 64px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .about-lead {
+    font-size: clamp(16px, 1.25vw, 19px);
+    line-height: 1.7;
+    color: #c9ccd3;
+    max-width: 68ch;
+  }
+
+  /* ---------- CONTACT FORM & SMALL LOGO CARD ---------- */
+  .contact-section { padding: 90px 0; }
+  .contact-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 36px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    padding: clamp(28px, 5vw, 56px);
+    align-items: start;
+  }
+  .contact-intro p {
+    color: var(--steel);
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  .contact-channels {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .contact-channels strong { color: var(--bone); }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--steel);
+  }
+  /* High contrast, visible input borders */
+  .contact-form input,
+  .contact-form textarea {
+    background: rgba(12, 13, 16, 0.7);
+    border: 1px solid rgba(242, 241, 237, 0.28);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-family: var(--body);
+    color: var(--bone);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    border-color: var(--ice);
+    box-shadow: 0 0 0 3px rgba(155, 184, 255, 0.18);
+  }
+  .contact-form button {
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: var(--bone);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    border: 1px solid var(--bone);
+    cursor: pointer;
+    transition: all .2s;
+    align-self: flex-start;
+  }
+  .contact-form button:hover {
+    background: var(--ice);
+    border-color: var(--ice);
+  }
+
+  /* Smaller Logo Card */
+  .logo-card {
+    width: 170px;
+    border-radius: 20px;
+    background: rgba(12, 13, 16, 0.6);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    text-align: center;
+  }
+  .logo-card img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 14px;
+  }
+  .logo-card-caption h4 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: .06em;
+    color: var(--bone);
+  }
+  .logo-card-caption p {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    color: var(--ice);
+  }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-section { padding: 90px 0; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .review-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    transition: transform .2s, border-color .2s;
+  }
+  .review-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(155, 184, 255, 0.4);
+  }
+  .stars {
+    display: flex;
+    gap: 4px;
+    color: var(--ice);
+  }
+  .stars svg { width: 18px; height: 18px; fill: currentColor; }
+  .review-quote {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e2e4e9;
+    font-style: italic;
+  }
+  .review-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid rgba(242, 241, 237, 0.08);
+  }
+  .review-author {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--bone);
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-section { padding: 90px 0; }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .faq-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-card h3 {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--bone);
+    letter-spacing: .02em;
+    line-height: 1.2;
+  }
+  .faq-card p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #b5bac5;
+  }
+
+  /* ---------- FOOTER WITH BIG WORDMARK ---------- */
+  .footer {
+    border-top: 1px solid var(--line);
+    padding: 90px 0 40px;
+    background: #090a0d;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer-wordmark {
+    text-align: center;
+    margin-bottom: 60px;
+    user-select: none;
+    overflow: hidden;
+  }
+  .footer-wordmark h2 {
+    font-family: var(--display);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(60px, 15vw, 210px);
+    line-height: .82;
+    letter-spacing: .02em;
+    background: linear-gradient(180deg, rgba(242,241,237,.22) 0%, rgba(242,241,237,.02) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    white-space: nowrap;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 48px);
+  }
+  .footer-col h4 {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--bone);
+    margin-bottom: 14px;
+  }
+  .footer-col p, .footer-col a {
+    font-size: 14px;
+    color: var(--steel);
+    line-height: 1.7;
+    display: block;
+  }
+  .footer-col a:hover { color: var(--ice); }
+  .insta-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--ice) !important;
+    font-weight: 700;
+  }
+
+  /* Responsive queries */
+  @media (max-width: 900px) {
+    .contact-box { grid-template-columns: 1fr; }
+    .logo-card { width: 100%; max-width: 220px; margin: 0 auto; }
+    .collection-card { grid-template-columns: 1fr; }
+    .product-grid { grid-template-columns: 1fr; max-width: 440px; }
+  }
+  @media (max-width: 640px) {
+    .hero__media video, .hero__media img { object-position: 62% top; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav ul { display: none; }
+    .product-actions { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .headline span i, .lede, .cta { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .marquee__track { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="film-grain" aria-hidden="true"></div>
+
+<!-- HEADER / NAVIGATION -->
+<header class="nav">
+  <a class="logo" href="#top">DRAVON WEAR</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="nav-cta" href="#shop">Shop</a>
+</header>
+
+<main id="top">
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero" aria-label="Introduction">
+    <div class="hero__media">
+      <!-- 5. Use relative paths: hero.jpg and hero.mp4 (no leading slash) -->
+      <video autoplay muted loop playsinline preload="auto" poster="hero.jpg">
+        <source src="hero.mp4" type="video/mp4">
+        <img src="hero.jpg" alt="DRAVON WEAR model in premium oversized streetwear">
+      </video>
+    </div>
+
+
+    <div class="hero__body">
+      <h1 class="headline" aria-label="Own Every Moment">
+        <span><i>OWN</i></span>
+        <span><i>EVERY</i></span>
+        <span><i>MOMENT</i></span>
+      </h1>
+
+      <div class="row">
+        <!-- 2. Clean lede without unapproved claims -->
+        <p class="lede">
+          Oversized fits in 240 GSM premium cotton. Built for college, creators and trendsetters. College students get 10% off.
+        </p>
+
+        <div class="cta">
+          <a class="btn btn--solid" href="#shop">Shop the collection</a>
+          <a
+            class="btn btn--ghost"
+            href="https://wa.me/917559421641?text=Hi%2C%20I%20want%20to%20order%20from%20DRAVON%20WEAR."
+            target="_blank"
+            rel="noreferrer"
+          >
+            Order on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrolling Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Own every moment</span>
+        <span class="highlight">240 GSM cotton</span>
+        <span>Oversized fit</span>
+        <span class="highlight">Free shipping above ₹1000</span>
+        <span>Own every moment</span>
+        <span class="highlight">240 GSM cotton</span>
+        <span>Oversized fit</span>
+        <span class="highlight">Free shipping above ₹1000</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SHOP SECTION ==================== -->
+  <section class="shop-section container" id="shop">
+    <div class="shop-header">
+      <div>
+        <p class="section-tag">Current Drop</p>
+        <h2 class="section-title">Oversized Staples</h2>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+        <button class="filter-btn" onclick="filterProducts('oversized tshirts')">Oversized T-Shirts</button>
+      </div>
+    </div>
+
+    <!-- Centered Larger Grid (3-4 columns desktop, 1 mobile) -->
+    <div class="product-grid">
+
+      <!-- PRODUCT 1: Carpenters Graphic Oversized Tee -->
+      <article class="product-card" id="card-1">
+        <div class="product-badge">BESTSELLER</div>
+
+        <div class="product-media">
+          <img
+            id="card-img-1"
+            class="img-main"
+            src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400305/WhatsApp_Image_2026-05-10_at_12.59.39_PM_b9v5m4.jpg"
+            alt="Carpenters Graphic Oversized Tee front view"
+          >
+          <img
+            class="img-hover"
+            src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400306/WhatsApp_Image_2026-05-10_at_12.59.39_PM_1_a2ptqg.jpg"
+            alt="Carpenters Graphic Oversized Tee back view"
+          >
+        </div>
+
+        <div class="product-body">
+          <div class="product-meta">
+            <span>Oversized T-Shirts</span>
+            <span class="product-sizes">Sizes: M | L</span>
+          </div>
+
+          <h3 class="product-title">Carpenters Graphic Oversized Tee</h3>
+          <p class="product-desc">Heavyweight graphic tee with signature industrial carpenter print on front and back.</p>
+
+          <!-- Interactive views thumbnail switcher -->
+          <div class="product-variants">
+            <div class="variants-label">
+              <span>Views & Colors</span>
+              <span>2 Available</span>
+            </div>
+            <div class="variants-row">
+              <button
+                class="variant-thumb active"
+                title="Front View"
+                onclick="swapImage('card-img-1', 'https://res.cloudinary.com/de9gbymdf/image/upload/v1778400305/WhatsApp_Image_2026-05-10_at_12.59.39_PM_b9v5m4.jpg', this)"
+              >
+                <img src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400305/WhatsApp_Image_2026-05-10_at_12.59.39_PM_b9v5m4.jpg" alt="Front thumbnail">
+              </button>
+              <button
+                class="variant-thumb"
+                title="Back View"
+                onclick="swapImage('card-img-1', 'https://res.cloudinary.com/de9gbymdf/image/upload/v1778400306/WhatsApp_Image_2026-05-10_at_12.59.39_PM_1_a2ptqg.jpg', this)"
+              >
+                <img src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400306/WhatsApp_Image_2026-05-10_at_12.59.39_PM_1_a2ptqg.jpg" alt="Back thumbnail">
+              </button>
+            </div>
+          </div>
+
+          <!-- 1. Carpenters Graphic Oversized Tee = ₹449. Removed MRP and 46% Off tag -->
+          <div class="product-pricing">
+            <span class="price-current">₹449</span>
+          </div>
+
+          <!-- 4. "Buy Now" changed to "Shop", linking to the WhatsApp order flow -->
+          <div class="product-actions">
+            <a
+              class="action-btn action-btn-primary"
+              href="https://wa.me/917559421641?text=Hi%2C%20I%20want%20to%20order%20Carpenters%20Graphic%20Oversized%20Tee%20(Price%3A%20%E2%82%B9449)%20from%20DRAVON%20WEAR."
+              target="_blank"
+              rel="noreferrer"
+            >
+              Shop
+            </a>
+            <a
+              class="action-btn action-btn-wa"
+              href="https://wa.me/917559421641?text=Hi%2C%20I%20want%20to%20order%20Carpenters%20Graphic%20Oversized%20Tee%20(Price%3A%20%E2%82%B9449)%20from%20DRAVON%20WEAR."
+              target="_blank"
+              rel="noreferrer"
+            >
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCT 2: Saints Vintage Long Sleeve Tee -->
+      <article class="product-card" id="card-2">
+        <div class="product-badge gold">NEW DROP</div>
+
+        <div class="product-media">
+          <img
+            id="card-img-2"
+            class="img-main"
+            src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400309/WhatsApp_Image_2026-05-10_at_12.59.40_PM_1_r7d3vd.jpg"
+            alt="Saints Vintage Long Sleeve Tee front view"
+          >
+          <img
+            class="img-hover"
+            src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400307/WhatsApp_Image_2026-05-10_at_12.59.39_PM_2_b69qis.jpg"
+            alt="Saints Vintage Long Sleeve Tee back view"
+          >
+        </div>
+
+        <div class="product-body">
+          <div class="product-meta">
+            <span>Oversized T-Shirts</span>
+            <span class="product-sizes">Sizes: M | L | XL</span>
+          </div>
+
+          <h3 class="product-title">Saints Vintage Long Sleeve Tee</h3>
+          <p class="product-desc">Washed dark vintage aesthetic with gothic typography detailing on sleeve and chest.</p>
+
+          <!-- Interactive views thumbnail switcher -->
+          <div class="product-variants">
+            <div class="variants-label">
+              <span>Views & Colors</span>
+              <span>3 Available</span>
+            </div>
+            <div class="variants-row">
+              <button
+                class="variant-thumb active"
+                title="Front View"
+                onclick="swapImage('card-img-2', 'https://res.cloudinary.com/de9gbymdf/image/upload/v1778400309/WhatsApp_Image_2026-05-10_at_12.59.40_PM_1_r7d3vd.jpg', this)"
+              >
+                <img src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400309/WhatsApp_Image_2026-05-10_at_12.59.40_PM_1_r7d3vd.jpg" alt="Front thumbnail">
+              </button>
+              <button
+                class="variant-thumb"
+                title="Back View"
+                onclick="swapImage('card-img-2', 'https://res.cloudinary.com/de9gbymdf/image/upload/v1778400307/WhatsApp_Image_2026-05-10_at_12.59.39_PM_2_b69qis.jpg', this)"
+              >
+                <img src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400307/WhatsApp_Image_2026-05-10_at_12.59.39_PM_2_b69qis.jpg" alt="Back thumbnail">
+              </button>
+              <button
+                class="variant-thumb"
+                title="Detail View"
+                onclick="swapImage('card-img-2', 'https://res.cloudinary.com/de9gbymdf/image/upload/v1778400308/WhatsApp_Image_2026-05-10_at_12.59.40_PM_2_rfx7w9.jpg', this)"
+              >
+                <img src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400308/WhatsApp_Image_2026-05-10_at_12.59.40_PM_2_rfx7w9.jpg" alt="Detail thumbnail">
+              </button>
+            </div>
+          </div>
+
+          <!-- 1. Saints Vintage Long Sleeve Tee = ₹549. Removed MRP and 46% Off tag -->
+          <div class="product-pricing">
+            <span class="price-current">₹549</span>
+          </div>
+
+          <!-- 4. "Buy Now" changed to "Shop", linking to the WhatsApp order flow -->
+          <div class="product-actions">
+            <a
+              class="action-btn action-btn-primary"
+              href="https://wa.me/917559421641?text=Hi%2C%20I%20want%20to%20order%20Saints%20Vintage%20Long%20Sleeve%20Tee%20(Price%3A%20%E2%82%B9549)%20from%20DRAVON%20WEAR."
+              target="_blank"
+              rel="noreferrer"
+            >
+              Shop
+            </a>
+            <a
+              class="action-btn action-btn-wa"
+              href="https://wa.me/917559421641?text=Hi%2C%20I%20want%20to%20order%20Saints%20Vintage%20Long%20Sleeve%20Tee%20(Price%3A%20%E2%82%B9549)%20from%20DRAVON%20WEAR."
+              target="_blank"
+              rel="noreferrer"
+            >
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== COLLECTION SHOWCASE ==================== -->
+  <section class="collection-section container" id="collection">
+    <div class="collection-card">
+      <div>
+        <p class="section-tag">Featured Drop</p>
+        <h2 class="section-title">New arrivals with timeless luxury details</h2>
+        <p class="collection-lead">
+          DRAVON WEAR blends oversized silhouettes, premium fabrics and modern minimalism into everyday luxury. Inspired by street culture and modern fashion aesthetics, every piece is designed to deliver comfort, confidence and timeless style.
+        </p>
+      </div>
+
+      <div class="collection-visual">
+        <img
+          src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400310/WhatsApp_Image_2026-05-10_at_12.59.40_PM_zaphqz.jpg"
+          alt="DRAVON WEAR aesthetic visual"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ABOUT SECTION (id="about") ==================== -->
+  <section class="about-section container" id="about">
+    <div class="about-card">
+      <p class="section-tag">About DRAVON WEAR</p>
+      <h2 class="section-title">Modern luxury streetwear built for confidence.</h2>
+      <p class="about-lead">
+        DRAVON WEAR represents modern luxury streetwear inspired by oversized fashion and old money aesthetics. Designed for the generation that values comfort, simplicity, and premium styling.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 2. INFO STRIP (ONLY REQUESTED TEXT) ==================== -->
+  <section class="info-section">
+    <div class="container info-grid">
+      <!-- 1: Offer -->
+      <div class="info-card">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V6a2 2 0 10-2 2h2zm0 13l-4-4m4 4l4-4"/></svg>
+        </div>
+        <span class="info-tag">Offer</span>
+        <h4 class="info-title">College students get 10% off</h4>
+      </div>
+
+      <!-- 2: Shipping -->
+      <div class="info-card">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10m10 0h3l3 3v2m-6-5v5m-4 0h-4m0 0a2 2 0 11-4 0m14 0a2 2 0 11-4 0"/></svg>
+        </div>
+        <span class="info-tag">Shipping</span>
+        <h4 class="info-title">Free shipping above ₹1000</h4>
+      </div>
+
+      <!-- 3: Fabric -->
+      <div class="info-card">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+        </div>
+        <span class="info-tag">Fabric</span>
+        <h4 class="info-title">240 gsm premium cotton</h4>
+      </div>
+
+      <!-- 4: Fit -->
+      <div class="info-card">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h7"/></svg>
+        </div>
+        <span class="info-tag">Fit</span>
+        <h4 class="info-title">Oversized with refined tailoring</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section class="contact-section container" id="contact">
+    <div class="contact-box">
+      <div class="contact-intro">
+        <p class="section-tag">Contact</p>
+        <h2 class="section-title">Reach out for orders and styling support.</h2>
+        <p>Send a quick message to learn more about fit, availability, or custom styling. Contact is handled directly with a free form service.</p>
+        <div class="contact-channels">
+          <p>WhatsApp: <strong>+91 75594 21641</strong></p>
+          <p>Email: <strong>dravon.wear1@gmail.com</strong></p>
+        </div>
+      </div>
+
+      <!-- Formspree form with high contrast input borders -->
+      <form class="contact-form" action="https://formspree.io/f/mjglpjww" method="POST">
+        <input type="hidden" name="_subject" value="DRAVON WEAR Contact Request">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Rahul Sharma" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="What would you like to know?" required></textarea>
+        </div>
+        <button type="submit">Send Inquiry</button>
+      </form>
+
+      <!-- Smaller Brand Card -->
+      <div class="logo-card">
+        <img
+          src="https://res.cloudinary.com/de9gbymdf/image/upload/v1778400310/WhatsApp_Image_2026-05-10_at_12.59.40_PM_zaphqz.jpg"
+          alt="DRAVON WEAR Brand Aesthetic"
+        >
+        <div class="logo-card-caption">
+          <h4>DRAVON WEAR</h4>
+          <p>Luxury Streetwear</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REVIEWS (WITHOUT "VERIFIED" BADGES) ==================== -->
+  <section class="reviews-section container" id="reviews">
+    <div style="text-align:center;">
+      <p class="section-tag">Customer Reviews</p>
+      <h2 class="section-title">What The New Generation Is Saying</h2>
+    </div>
+
+    <div class="reviews-grid">
+      <!-- Review 1 -->
+      <div class="review-card">
+        <div class="stars" aria-label="5 stars">
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="review-quote">&ldquo;Perfect oversized fitting and premium quality.&rdquo;</p>
+        <div class="review-footer">
+          <span class="review-author">Rohit K.</span>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="review-card">
+        <div class="stars" aria-label="5 stars">
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="review-quote">&ldquo;Luxury feel at a very affordable price.&rdquo;</p>
+        <div class="review-footer">
+          <span class="review-author">Aarav S.</span>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="review-card">
+        <div class="stars" aria-label="5 stars">
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="review-quote">&ldquo;Best streetwear brand for college outfits.&rdquo;</p>
+        <div class="review-footer">
+          <span class="review-author">Nikhil P.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. FAQ SECTION (EXACT REQUESTED ANSWERS) ==================== -->
+  <section class="faq-section container" id="faq">
+    <div style="text-align:center;">
+      <p class="section-tag">FAQ</p>
+      <h2 class="section-title">Common Questions Answered</h2>
+    </div>
+
+    <div class="faq-grid">
+      <!-- Delivery FAQ: Orders are processed quickly with fast delivery for most locations. Delivery times vary by region. -->
+      <div class="faq-card">
+        <h3>How many days for delivery?</h3>
+        <p>Orders are processed quickly with fast delivery for most locations. Delivery times vary by region.</p>
+      </div>
+
+      <div class="faq-card">
+        <h3>Can I exchange size?</h3>
+        <p>Yes, size exchange is available. Reach out through WhatsApp or email and we will guide you through the process.</p>
+      </div>
+
+      <!-- COD FAQ: Cash on delivery is available for eligible orders within the specified delivery areas. -->
+      <div class="faq-card">
+        <h3>Do you offer COD?</h3>
+        <p>Cash on delivery is available for eligible orders within the specified delivery areas.</p>
+      </div>
+
+      <div class="faq-card">
+        <h3>How to order through WhatsApp?</h3>
+        <p>Click the order button on any product card or use the floating WhatsApp button to start the message with your order details.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER WITH BIG WORDMARK ==================== -->
+  <footer class="footer">
+    <div class="footer-wordmark" aria-hidden="true">
+      <h2>DRAVON WEAR</h2>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>DRAVON WEAR</h4>
+        <p style="text-transform:uppercase; font-size:11px; letter-spacing:.25em; color:var(--ice); margin-bottom:8px;">Independent Fashion Label</p>
+        <p>Founded by Priyansh Shyam Chandnani</p>
+        <p style="margin-top:8px;">Luxury Streetwear For The New Generation. Premium oversized fits with modern minimal styling.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact & Support</h4>
+        <p style="margin-top:6px;">WhatsApp: <a href="https://wa.me/917559421641">+91 75594 21641</a></p>
+        <p style="margin-top:4px;">Email: <a href="mailto:dravon.wear1@gmail.com">dravon.wear1@gmail.com</a></p>
+        <p style="margin-top:8px; font-size:12px; color:var(--steel);">Fast response 7 days a week for size guide and order tracking.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Stay Updated</h4>
+        <p>Join our community for limited-run drop announcements.</p>
+        <a class="insta-link" href="https://www.instagram.com/dravonwear/" target="_blank" rel="noreferrer">Instagram @dravonwear</a>
+        <p style="margin-top:14px; font-size:12px; color:var(--steel);">© 2026 DRAVON WEAR. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+
+<script>
+  // Color / image preview switcher on card
+  function swapImage(targetId, newSrc, btnElement) {
+    var img = document.getElementById(targetId);
+    if (img) {
+      img.src = newSrc;
+    }
+    var siblings = btnElement.parentElement.querySelectorAll('.variant-thumb');
+    siblings.forEach(function(el) { el.classList.remove('active'); });
+    btnElement.classList.add('active');
+  }
+
+  // Category filter
+  function filterProducts(cat) {
+    var buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(function(b) { b.classList.remove('active'); });
+    if (window.event && window.event.target) {
+      window.event.target.classList.add('active');
+    }
+
+    var card1 = document.getElementById('card-1');
+    var card2 = document.getElementById('card-2');
+    if (card1 && card2) {
+      if (cat === 'all' || cat === 'oversized tshirts') {
+        card1.style.display = 'flex';
+        card2.style.display = 'flex';
+      } else {
+        card1.style.display = 'none';
+        card2.style.display = 'none';
+      }
+    }
+  }
+</script>
+</body>
+</html>

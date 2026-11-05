@@ -3,10 +3,21 @@
 @tailwind utilities;
 
 :root {
+  --ink: #0c0d10;
+  --steel: #8b93a1;
+  --bone: #f2f1ed;
+  --ice: #9bb8ff;
+  --line: rgba(242, 241, 237, 0.14);
+  --card: #12141a;
+  --display: var(--font-big-shoulders), "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+
   color-scheme: dark;
-  font-family: 'Inter', system-ui, sans-serif;
-  background-color: #050505;
-  color: #f4f4f4;
+  font-family: var(--body);
+  background-color: var(--ink);
+  color: var(--bone);
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 html {
@@ -16,8 +27,12 @@ html {
 
 body {
   min-height: 100vh;
-  background: linear-gradient(180deg, #020202 0%, #0f0f0f 100%);
-  color: #f4f4f4;
+  background-color: var(--ink);
+  color: var(--bone);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 * {
@@ -25,43 +40,106 @@ body {
 }
 
 ::selection {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  background: var(--ice);
+  color: var(--ink);
 }
 
-button,
-input,
-textarea {
-  font: inherit;
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--display);
 }
 
-section {
-  position: relative;
-  scroll-margin-top: 80px;
+/* Subtle dark gradient and light film grain */
+.bg-film-grain {
+  background-image: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(155, 184, 255, 0.06), transparent),
+    radial-gradient(circle at 85% 30%, rgba(155, 184, 255, 0.04), transparent 50%),
+    linear-gradient(180deg, #0c0d10 0%, #08090b 100%);
 }
 
-.hero-bg {
-  width: 100%;
-  height: auto;
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-@keyframes dravonWearEntrance {
+/* Headline rising animations */
+@keyframes headlineRise {
+  from {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.headline-rise-1 {
+  animation: headlineRise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.headline-rise-2 {
+  animation: headlineRise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s forwards;
+}
+
+.headline-rise-3 {
+  animation: headlineRise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.24s forwards;
+}
+
+/* Sticker pop animation */
+@keyframes stickerPop {
   from {
     opacity: 0;
-    transform: translateY(-24px);
+    transform: rotate(-40deg) scale(0.4);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: rotate(-12deg) scale(1);
   }
 }
 
-.animate-dravon-wear {
-  opacity: 0;
-  animation: dravonWearEntrance 1.4s ease-out forwards;
-  animation-delay: 0.1s;
-  will-change: transform, opacity;
+.sticker-pop {
+  animation: stickerPop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.8s forwards;
+}
+
+/* Marquee animation */
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+  .headline-rise-1, .headline-rise-2, .headline-rise-3 {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .sticker-pop {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: rotate(-12deg) scale(1) !important;
+  }
 }
