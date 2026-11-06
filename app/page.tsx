@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useForm, ValidationError } from '@formspree/react';
 import Navbar from '../components/Navbar';
@@ -9,21 +9,46 @@ import ProductCard from '../components/ProductCard';
 import Testimonials from '../components/Testimonials';
 import FAQ from '../components/FAQ';
 import Footer from '../components/Footer';
-import productsData from '../data/products.json';
+import defaultProductsData from '../data/products.json';
 
-const categories = ['all', 'oversized tshirts', 'premium polos', 'streetwear hoodies', 'old money shirts'];
+const DEFAULT_CATEGORIES = ['all', 'oversized tshirts', 'premium polos', 'streetwear hoodies', 'old money shirts'];
 
 export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [productsList, setProductsList] = useState<any[]>(defaultProductsData);
   const [state, handleSubmit] = useForm('mjglpjww');
 
-  const products = useMemo(
-    () =>
-      activeCategory === 'all'
-        ? productsData
-        : productsData.filter((product) => product.category === activeCategory),
-    [activeCategory]
-  );
+  // Fetch dynamic products from the API on mount
+  useEffect(() => {
+    fetch('/api/products')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.products) && data.products.length > 0) {
+          setProductsList(data.products);
+        }
+      })
+      .catch(() => {
+        // Fallback to defaultProductsData on network error
+      });
+  }, []);
+
+  // Dynamically include any new categories added via Admin Dashboard
+  const dynamicCategories = useMemo(() => {
+    const set = new Set<string>(DEFAULT_CATEGORIES);
+    productsList.forEach((p) => {
+      if (p.category) set.add(p.category.toLowerCase());
+    });
+    return Array.from(set);
+  }, [productsList]);
+
+  const products = useMemo(() => {
+    // Customers only see products marked as available / in stock
+    const available = productsList.filter((p) => p.inStock !== false);
+    const pool = available.length > 0 ? available : productsList;
+    return activeCategory === 'all'
+      ? pool
+      : pool.filter((product) => product.category?.toLowerCase() === activeCategory.toLowerCase());
+  }, [productsList, activeCategory]);
 
   return (
     <div className="min-h-screen bg-[#0c0d10] text-[#f2f1ed]">
@@ -46,7 +71,7 @@ export default function HomePage() {
 
             {/* Category Filters */}
             <div className="flex flex-wrap gap-2.5">
-              {categories.map((category) => (
+              {dynamicCategories.map((category) => (
                 <button
                   key={category}
                   onClick={() => setActiveCategory(category)}

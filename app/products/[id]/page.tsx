@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Navbar from '../../../components/Navbar';
@@ -26,15 +26,48 @@ type Product = {
   image: string;
   whatsappMessage: string;
   additionalImages?: string[];
+  inStock?: boolean;
 };
 
 export default function ProductPage({ params }: { params: { id: string } }) {
-  const productId = parseInt(params.id);
-  const product = productsData.find((p) => p.id === productId) as Product | undefined;
+  const productId = parseInt(params.id, 10);
+  const [product, setProduct] = useState<Product | undefined>(() =>
+    productsData.find((p) => p.id === productId) as Product | undefined
+  );
+  const [loading, setLoading] = useState(!product);
 
   const [selectedSize, setSelectedSize] = useState('M');
   const [quantity, setQuantity] = useState(1);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+
+  // Sync dynamic product from API
+  useEffect(() => {
+    fetch(`/api/products/${productId}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.product) {
+          setProduct(data.product);
+          if (Array.isArray(data.product.sizes) && data.product.sizes.length > 0) {
+            setSelectedSize(data.product.sizes[0]);
+          }
+        }
+      })
+      .catch(() => {})
+      .finally(() => setLoading(false));
+  }, [productId]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#0c0d10] text-[#f2f1ed]">
+        <Navbar />
+        <main className="mx-auto max-w-7xl px-6 py-32 text-center">
+          <div className="inline-block animate-spin h-8 w-8 rounded-full border-2 border-[#9bb8ff] border-t-transparent" />
+          <p className="mt-4 text-xs uppercase tracking-widest text-[#8b93a1]">Loading Product Details...</p>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   if (!product) {
     return (

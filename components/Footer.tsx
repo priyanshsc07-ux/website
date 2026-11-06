@@ -68,9 +68,16 @@ export default function Footer() {
           >
             Instagram @dravonwear
           </a>
-          <p className="text-xs text-[#8b93a1]">
-            © 2026 DRAVON WEAR. All Rights Reserved.
-          </p>
+          <div className="flex items-center justify-between text-xs text-[#8b93a1]">
+            <p>© 2026 DRAVON WEAR. All Rights Reserved.</p>
+            <a
+              href="/admin/login"
+              className="text-[11px] text-[#5a6270] hover:text-[#9bb8ff] transition-colors uppercase tracking-wider"
+              title="Admin Portal"
+            >
+              Staff Access
+            </a>
+          </div>
         </div>
       </div>
     </footer>

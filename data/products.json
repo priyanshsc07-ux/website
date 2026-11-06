@@ -5,7 +5,10 @@
     "category": "oversized tshirts",
     "originalPrice": 799,
     "discountPrice": 449,
-    "sizes": ["M", "L"],
+    "sizes": [
+      "M",
+      "L"
+    ],
     "description": "Bold aesthetics and heavyweight 240 GSM pure combed cotton oversized silhouette featuring the signature 'Carpenters' graphic print, drop shoulder fit, and luxury street drape.",
     "image": "/images/products/carpenters-oversized-tee-black.jpg",
     "whatsappMessage": "Hi, I want to order Carpenters Graphic Oversized Tee from DRAVON WEAR.",
@@ -14,15 +17,22 @@
       "/images/products/carpenters-oversized-tee-cream.jpg",
       "/images/products/carpenters-oversized-tee-orange.jpg",
       "/images/products/carpenters-oversized-tee-white.jpg"
-    ]
+    ],
+    "inStock": true,
+    "createdAt": "2026-11-06T09:03:38.012Z",
+    "updatedAt": "2026-11-06T09:03:38.012Z"
   },
   {
     "id": 2,
     "name": "Saints Vintage Long Sleeve Tee",
     "category": "oversized tshirts",
     "originalPrice": 899,
-    "discountPrice": 549,
-    "sizes": ["M", "L", "XL"],
+    "discountPrice": 450,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
     "description": "Gothic cross aesthetics with relaxed drop shoulders, heavyweight 240 GSM pure combed cotton construction, and premium vintage streetwear styling.",
     "image": "/images/products/saints-vintage-long-sleeve-1.jpg",
     "whatsappMessage": "Hi, I want to order Saints Vintage Long Sleeve Tee from DRAVON WEAR.",
@@ -31,6 +41,9 @@
       "/images/products/saints-vintage-long-sleeve-3.jpg",
       "/images/products/saints-vintage-long-sleeve-4.jpg",
       "/images/products/saints-vintage-long-sleeve-5.jpg"
-    ]
+    ],
+    "inStock": true,
+    "createdAt": "2026-11-06T09:03:38.012Z",
+    "updatedAt": "2026-11-06T09:07:11.213Z"
   }
 ]

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getProductById } from '../../../../lib/productsDb';
 import productsData from '../../../../data/products.json';
 import { calculateOrderPricing, validateIndianMobile } from '../../../../lib/validation';
 import { isEligibleForFirstOrderCoupon } from '../../../../lib/ordersDb';
@@ -21,7 +22,7 @@ export async function POST(req: NextRequest) {
     const paymentMethod = body.paymentMethod || 'upi';
     const rawPhone = body.phone;
 
-    const product = productsData.find((p) => p.id === productId);
+    const product = (await getProductById(productId)) || productsData.find((p) => p.id === productId);
     if (!product) {
       console.warn('[POST /api/orders/calculate] Product not found for ID:', productId);
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });

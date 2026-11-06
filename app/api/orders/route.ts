@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getProductById } from '../../../lib/productsDb';
 import productsData from '../../../data/products.json';
 import {
   validateFullName,
@@ -113,7 +114,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const product = productsData.find((p) => p.id === productId);
+    const product = (await getProductById(productId)) || productsData.find((p) => p.id === productId);
     if (!product) {
       console.warn('[POST /api/orders] Product not found for ID:', productId);
       return NextResponse.json(
