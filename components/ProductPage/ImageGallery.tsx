@@ -37,12 +37,28 @@ export default function ImageGallery({ product, selectedImageUrl }: ImageGallery
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/api/product-gallery')
-      .then((r) => r.json())
-      .then((data: Record<string, string[]>) => {
+    fetch(`/api/product-gallery?t=${Date.now()}`, {
+      cache: 'no-store',
+      headers: {
+        'Cache-Control': 'no-cache',
+        Pragma: 'no-cache',
+      },
+    })
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return (await r.json()) as unknown;
+      })
+      .then((data) => {
         if (cancelled) return;
-        const raw = data[String(product.id)];
-        setApiExtras(Array.isArray(raw) ? raw : []);
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+          setApiExtras([]);
+          return;
+        }
+        const map = data as Record<string, unknown>;
+        const targetId = String(product.id).trim();
+        const matchedKey = Object.keys(map).find((k) => String(k).trim() === targetId);
+        const raw = matchedKey ? map[matchedKey] : undefined;
+        setApiExtras(Array.isArray(raw) ? raw.filter((u): u is string => typeof u === 'string') : []);
       })
       .catch(() => {
         if (!cancelled) setApiExtras([]);

@@ -186,3 +186,102 @@ export async function markSupabaseWhatsAppNotificationFailed(publicOrderId: stri
   const rows = (await response.json()) as SupabaseOrderRow[];
   return rows[0] ?? null;
 }
+
+export type SupabaseProductGalleryRow = {
+  product_id: string;
+  images: string[];
+  updated_at?: string;
+};
+
+function normalizeGalleryUrls(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((u): u is string => typeof u === 'string')
+    .map((u) => u.trim())
+    .filter(Boolean);
+}
+
+export async function getSupabaseProductGalleries(): Promise<Record<string, string[]>> {
+  const { restUrl, secretKey } = getSupabaseConfig();
+  const query = new URLSearchParams({
+    select: 'product_id,images',
+  });
+  const response = await fetch(`${restUrl}/product_gallery?${query.toString()}`, {
+    method: 'GET',
+    headers: headers(secretKey),
+    cache: 'no-store',
+  });
+
+  if (!response.ok) {
+    throw new Error(`Unable to read product gallery: ${await readError(response)}`);
+  }
+
+  const rows = (await response.json()) as SupabaseProductGalleryRow[];
+  const map: Record<string, string[]> = {};
+  for (const row of rows) {
+    const key = String(row.product_id ?? '').trim();
+    if (!key) continue;
+    map[key] = normalizeGalleryUrls(row.images);
+  }
+  return map;
+}
+
+export async function getSupabaseProductGalleryById(productId: string): Promise<string[]> {
+  const { restUrl, secretKey } = getSupabaseConfig();
+  const normalizedId = String(productId).trim();
+  const query = new URLSearchParams({
+    product_id: `eq.${normalizedId}`,
+    select: 'product_id,images',
+    limit: '1',
+  });
+  const response = await fetch(`${restUrl}/product_gallery?${query.toString()}`, {
+    method: 'GET',
+    headers: headers(secretKey),
+    cache: 'no-store',
+  });
+
+  if (!response.ok) {
+    throw new Error(`Unable to read product gallery for ${normalizedId}: ${await readError(response)}`);
+  }
+
+  const rows = (await response.json()) as SupabaseProductGalleryRow[];
+  return rows[0] ? normalizeGalleryUrls(rows[0].images) : [];
+}
+
+export async function upsertSupabaseProductGallery(
+  productId: string,
+  images: string[]
+): Promise<SupabaseProductGalleryRow> {
+  const { restUrl, secretKey } = getSupabaseConfig();
+  const normalizedId = String(productId).trim();
+  const normalizedImages = normalizeGalleryUrls(images);
+
+  const query = new URLSearchParams({
+    on_conflict: 'product_id',
+  });
+  const response = await fetch(`${restUrl}/product_gallery?${query.toString()}`, {
+    method: 'POST',
+    headers: headers(secretKey, 'resolution=merge-duplicates,return=representation'),
+    body: JSON.stringify({
+      product_id: normalizedId,
+      images: normalizedImages,
+    }),
+    cache: 'no-store',
+  });
+
+  if (!response.ok) {
+    throw new Error(`Unable to save product gallery: ${await readError(response)}`);
+  }
+
+  const rows = (await response.json()) as SupabaseProductGalleryRow[];
+  const saved = rows[0];
+  if (!saved) {
+    throw new Error('Supabase returned no row after saving product gallery.');
+  }
+
+  return {
+    product_id: String(saved.product_id),
+    images: normalizeGalleryUrls(saved.images),
+    updated_at: saved.updated_at,
+  };
+}

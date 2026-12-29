@@ -1,4 +1,4 @@
-export const CHECKOUT_STORAGE_KEY = 'dravon-wear-checkout';
+ export const CHECKOUT_STORAGE_KEY = 'dravon-wear-checkout';
 
 export type CustomerInformation = {
   fullName: string;
